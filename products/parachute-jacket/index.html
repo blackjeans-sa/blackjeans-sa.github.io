@@ -22,6 +22,7 @@ header img{height:52px;width:auto}header .brand{font-weight:900;font-size:20px;t
 .thumbs button.active{border-color:#000}.thumbs img{width:100%;height:76px;object-fit:contain;display:block}.thumbs span{font-size:12px}
 h1{font-size:30px;line-height:1.35;margin:0 0 8px}.price{font-size:30px;font-weight:900}.badge{display:inline-block;background:#000;color:#fff;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700}
 .disc{background:#f4f4f4;border:1px dashed #999;border-radius:12px;padding:10px 14px;margin:14px 0}
+.ship{background:#111;color:#fff;border-radius:12px;padding:11px 14px;margin:0 0 14px;font-weight:800;text-align:center;line-height:1.6}
 label{font-weight:800;display:block;margin:18px 0 8px}.opts{display:flex;gap:8px;flex-wrap:wrap}
 .opts button{border:1.5px solid #ccc;background:#fff;border-radius:999px;padding:8px 18px;cursor:pointer;font-size:15px}
 .opts button.active{background:#000;color:#fff;border-color:#000}
@@ -50,6 +51,7 @@ dialog button{position:fixed;top:14px;inset-inline-end:14px;background:#fff;bord
 <p class="note">هذا المنتج من منتجات المتجر الحالية بقصّة أوفر سايز، وهي أوسع بمقاس من القصّة العادية — اختر مقاساً أصغر بدرجة من مقاسك المعتاد. متردد؟ <a href="../../#size">جرّب حاسبة المقاس</a>.</p>
 <p>جاكيت برشوت بمربعات مبطّنة وياقة عالية وسحاب أمامي.</p>
 <div class="disc">خصم 10% عند الطلب عبر تابي أو تمارا — قسّط مشترياتك. نرسل لك رابط الدفع عند تأكيد الطلب على واتساب.</div>
+<div class="ship" role="note">شحن خارج الرياض عبر أرامكس خلال 2–3 أيام · داخل الرياض: تفضّل بزيارة أقرب فرع</div>
 <label>اللون: <span id="colorName"></span></label><div class="opts" id="colors"></div>
 <label>المقاس: <span id="sizeName" dir="ltr"></span></label><div class="opts" id="sizes"></div>
 <label>الكمية</label><div class="qty"><button type="button" id="plus" aria-label="زيادة الكمية">+</button><b id="qtyVal">1</b><button type="button" id="minus" aria-label="إنقاص الكمية">−</button>
@@ -113,7 +115,7 @@ $('orderForm').addEventListener('submit',function(e){e.preventDefault();
  if(payTotal()<total()){lines.push("الإجمالي قبل الخصم: "+total()+" ريال","خصم 10% (تابي/تمارا): −"+(total()-payTotal())+" ريال","الإجمالي بعد الخصم: "+payTotal()+" ريال","أبغى أقسّط مشترياتي — أرسلوا لي رابط الدفع من فضلكم.")}
  else lines.push("الإجمالي: "+total()+" ريال");
  lines.push("","الاسم: "+name,"الجوال: "+phone);
- if(city)lines.push("المدينة: "+city); if(district)lines.push("الحي: "+district);
+ if(city)lines.push("المدينة: "+city); if(district)lines.push("الحي: "+district); lines.push("الشحن/الاستلام: خارج الرياض عبر أرامكس خلال 2–3 أيام، وداخل الرياض زيارة أقرب فرع.");
  window.open("https://wa.me/966503079545?text="+encodeURIComponent(lines.join("\n")),"_blank");
 });
 render();
