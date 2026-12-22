@@ -222,6 +222,13 @@
      "item": {
       "@id": "https://blackjeans-sa.github.io/#pants"
      }
+    },
+    {
+     "@type": "ListItem",
+     "position": 8,
+     "item": {
+      "@id": "https://blackjeans-sa.github.io/#jumbo"
+     }
     }
    ]
   },
@@ -515,7 +522,20 @@
      "@id": "https://blackjeans-sa.github.io/#store"
     }
    }
+  }  ,{
+   "@type": "Product",
+   "@id": "https://blackjeans-sa.github.io/#jumbo",
+   "name": "بلوفر هودي جامبو رجالي مقاسات كبيرة",
+   "sku": "BJ-JUMBO-180",
+   "description": "بلوفر هودي جامبو رجالي بمقاسات جامبو من 3XL إلى 6XL، قصّة أوفر سايز واسع، خامة مريحة، بأربعة ألوان: رمادي وأبيض وعنابي وأسود، بسعر 180 ريال سعودي مع خصم 10% عند التقسيط عبر تابي أو تمارا، من الجنز الأسود علامة سعودية بمعايير عالمية.",
+   "image": ["https://blackjeans-sa.github.io/assets/hq/jumbo-grey.jpg","https://blackjeans-sa.github.io/assets/hq/jumbo-white.jpg","https://blackjeans-sa.github.io/assets/hq/jumbo-burgundy.jpg","https://blackjeans-sa.github.io/assets/hq/jumbo-black.jpg"],
+   "brand": {"@type":"Brand","name":"الجنز الأسود"},
+   "category": "مقاسات جامبو رجالية",
+   "color": ["رمادي","أبيض","عنابي","أسود"],
+   "size": ["3XL","4XL","5XL","6XL"],
+   "offers": {"@type":"Offer","url":"https://blackjeans-sa.github.io/products/jumbo-hoodie/","priceCurrency":"SAR","price":180,"availability":"https://schema.org/InStock"}
   }
+
  ]
 }
 </script>
@@ -998,14 +1018,14 @@ footer{margin-top:76px;background:#111;color:#fff;padding:52px 0 34px}
 .hero-main:hover img{transform:none}
 .hero-thumbs button{background:#fff}
 .hero-thumbs button img{object-fit:contain}
-.product-section[data-cat="sets"] .gallery,.product-section[data-cat="pants"] .gallery{max-width:440px;width:100%;margin-inline:auto}
-@media(min-width:861px){.product-section[data-cat="sets"] .gallery,.product-section[data-cat="pants"] .gallery{position:relative;top:auto}}
+.product-section[data-cat="jumbo"],.product-section[data-cat="sets"] .gallery,.product-section[data-cat="pants"] .gallery{max-width:440px;width:100%;margin-inline:auto}
+@media(min-width:861px){.product-section[data-cat="jumbo"],.product-section[data-cat="sets"] .gallery,.product-section[data-cat="pants"] .gallery{position:relative;top:auto}}
 .g-main{position:relative;cursor:zoom-in}
-.product-section[data-cat="sets"] .g-main,.product-section[data-cat="pants"] .g-main{aspect-ratio:9/16;background:#fff}
-.product-section[data-cat="sets"] .g-main img,.product-section[data-cat="pants"] .g-main img{object-fit:contain}
-.product-section[data-cat="sets"] .g-main:hover img,.product-section[data-cat="pants"] .g-main:hover img{transform:none}
-.product-section[data-cat="sets"] .g-thumbs button,.product-section[data-cat="pants"] .g-thumbs button{background:#fff}
-.product-section[data-cat="sets"] .g-thumbs button img,.product-section[data-cat="pants"] .g-thumbs button img{object-fit:contain}
+.product-section[data-cat="jumbo"],.product-section[data-cat="sets"] .g-main,.product-section[data-cat="pants"] .g-main{aspect-ratio:9/16;background:#fff}
+.product-section[data-cat="jumbo"],.product-section[data-cat="sets"] .g-main img,.product-section[data-cat="pants"] .g-main img{object-fit:contain}
+.product-section[data-cat="jumbo"],.product-section[data-cat="sets"] .g-main:hover img,.product-section[data-cat="pants"] .g-main:hover img{transform:none}
+.product-section[data-cat="jumbo"],.product-section[data-cat="sets"] .g-thumbs button,.product-section[data-cat="pants"] .g-thumbs button{background:#fff}
+.product-section[data-cat="jumbo"],.product-section[data-cat="sets"] .g-thumbs button img,.product-section[data-cat="pants"] .g-thumbs button img{object-fit:contain}
 .quick-img{background:#fff;cursor:zoom-in}
 .quick-img img{object-fit:contain}
 .zoom-hint{position:absolute;bottom:12px;inset-inline-end:12px;z-index:4;display:inline-flex;align-items:center;gap:6px;
@@ -1095,7 +1115,7 @@ footer{margin-top:76px;background:#111;color:#fff;padding:52px 0 34px}
   <!-- INTERACTIVE CATEGORIES + SEARCH -->
   <div class="wrap tools" id="shop-tools">
     <div class="tools-row">
-      <div class="cat-bar" role="group" aria-label="تصنيفات المتجر"><button type="button" class="cat-btn active" data-cat="all" aria-pressed="true"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span>الكل</button><button type="button" class="cat-btn" data-cat="sets" aria-pressed="false"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 4 7l2 3 2-1v11h8V9l2 1 2-3-5-3a3 3 0 0 1-6 0z"/></svg></span>أطقم</button><button type="button" class="cat-btn" data-cat="jackets" aria-pressed="false"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3 5 6l-2 6 3 1v8h12v-8l3-1-2-6-4-3-3 4z"/><path d="M12 7v14"/></svg></span>جاكيتات</button><button type="button" class="cat-btn" data-cat="pants" aria-pressed="false"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10l1.2 18h-5L12 10l-1.2 11h-5L7 3z"/><path d="M7.2 7h9.6"/></svg></span>بناطيل</button><button type="button" class="cat-btn" data-cat="size" aria-pressed="false"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17 17 3l4 4L7 21l-4-4z"/><path d="m8 16 1.5 1.5M11 13l1.5 1.5M14 10l1.5 1.5"/></svg></span>احسب مقاسك</button><button type="button" class="cat-btn" data-cat="pay" aria-pressed="false"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h4"/></svg></span>تابي / تمارا</button><button type="button" class="cat-btn" data-cat="branches" aria-pressed="false"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>فروعنا</button></div>
+      <div class="cat-bar" role="group" aria-label="تصنيفات المتجر"><button type="button" class="cat-btn active" data-cat="all" aria-pressed="true"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span>الكل</button><button type="button" class="cat-btn" data-cat="sets" aria-pressed="false"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 4 7l2 3 2-1v11h8V9l2 1 2-3-5-3a3 3 0 0 1-6 0z"/></svg></span>أطقم</button><button type="button" class="cat-btn" data-cat="jackets" aria-pressed="false"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3 5 6l-2 6 3 1v8h12v-8l3-1-2-6-4-3-3 4z"/><path d="M12 7v14"/></svg></span>جاكيتات</button><button type="button" class="cat-btn" data-cat="pants" aria-pressed="false"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10l1.2 18h-5L12 10l-1.2 11h-5L7 3z"/><path d="M7.2 7h9.6"/></svg></span>بناطيل</button><button type="button" class="cat-btn" data-cat="jumbo" aria-pressed="false"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 4 7l2 3 2-1v11h8V9l2 1 2-3-5-3a3 3 0 0 1-6 0z"/></svg></span>المقاسات الجامبو</button><button type="button" class="cat-btn" data-cat="size" aria-pressed="false"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17 17 3l4 4L7 21l-4-4z"/><path d="m8 16 1.5 1.5M11 13l1.5 1.5M14 10l1.5 1.5"/></svg></span>احسب مقاسك</button><button type="button" class="cat-btn" data-cat="pay" aria-pressed="false"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h4"/></svg></span>تابي / تمارا</button><button type="button" class="cat-btn" data-cat="branches" aria-pressed="false"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>فروعنا</button></div>
       <label class="search-box">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
         <input type="search" id="searchInput" placeholder="ابحث: طقم، بنطلون، برشوت…" aria-label="ابحث عن منتج">
@@ -1529,6 +1549,54 @@ footer{margin-top:76px;background:#111;color:#fff;padding:52px 0 34px}
     </div>
   </section>
 
+  <section id="jumbo" data-page="/products/jumbo-hoodie/" class="product-section reveal" data-cat="jumbo" data-search="بلوفر هودي جامبو مقاسات كبيرة جامبو 3XL 4XL 5XL 6XL رمادي أبيض عنابي أسود اوفر سايز أوفر سايز واسع oversize خامة مريحة">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule"></div>
+        <h2>بلوفر هودي جامبو — مقاسات كبيرة من 3XL إلى 6XL</h2>
+        <p>بلوفر هودي جامبو بمقاسات جامبو من 3XL إلى 6XL، قصّة أوفر سايز واسع، خامة مريحة، بأربعة ألوان: رمادي، أبيض، عنابي، أسود، وبسعر 180 ريال. اضغط على الصورة لعرض البلوفر كاملاً من الأمام والخلف.</p>
+        <p><a href="/products/jumbo-hoodie/" style="color:#000;font-weight:800;text-decoration:underline;text-underline-offset:3px">صفحة بلوفر هودي جامبو — السعر والمقاسات والطلب</a></p><div style="max-width:440px;margin:24px auto;text-align:center"><h3 style="font-size:26px;margin:0 0 14px">مقاسك موجود عندنا أخيراً — من 3XL إلى 6XL</h3><video controls muted loop playsinline preload="metadata" poster="assets/light/jumbo-grey.webp" style="width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:20px;background:#000" aria-label="فيديو بلوفر هودي جامبو بالألوان الأربعة"><source src="assets/video/jumbo-hoodie.mp4" type="video/mp4"></video></div>
+      </div>
+      <div class="product">
+        <div class="gallery"><button type="button" class="fav-btn" data-fav="بلوفر هودي جامبو" aria-pressed="false" aria-label="أضف بلوفر هودي جامبو للمفضلة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8z"/></svg></button>
+          <div class="g-main"><img id="jbMainImg" loading="lazy" src="assets/light/jumbo-grey.webp" data-hq="assets/hq/jumbo-grey.jpg" alt="بلوفر هودي جامبو رمادي مقاسات كبيرة من الجنز الأسود — أمام وخلف صورة كاملة"></div>
+          <div class="g-thumbs" id="jbThumbs"></div>
+        </div>
+        <div>
+          <div class="p-name">بلوفر هودي جامبو</div>
+          <p class="p-sub">مقاسات جامبو 3XL إلى 6XL · قصّة أوفر سايز واسع · خامة مريحة</p>
+          <div class="fit-row"><span class="fit-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H4a1 1 0 0 0-1 1v4M16 3h4a1 1 0 0 1 1 1v4M8 21H4a1 1 0 0 1-1-1v-4M16 21h4a1 1 0 0 0 1-1v-4"/></svg>قصّة أوفر سايز <span class="en" dir="ltr">Oversize</span></span><span class="fit-hint">قصّة واسعة مريحة للمقاسات الكبيرة</span></div>
+          <div class="p-price"><span class="amount">180</span><span class="cur"><svg class="sar" role="img" aria-label="ريال سعودي"><use href="#sar-symbol"></use></svg></span><span class="per">/ للبلوفر</span></div>
+
+          <div class="opt-label">اللون: <span class="sel" id="jbColorName">رمادي</span></div>
+          <div class="swatches" id="jbSwatches"></div>
+
+          <div class="opt-label">المقاس: <span class="sel" id="jbSizeName" dir="ltr">4XL</span></div>
+          <div class="sizes" id="jbSizes"></div>
+          <p style="color:var(--faint);font-size:14px;margin-top:10px">المقاسات الجامبو من 3XL إلى 6XL بقصّة أوفر سايز واسع وخامة مريحة.</p>
+
+          <div class="opt-label">الكمية</div>
+          <div class="qty-row">
+            <div class="stepper">
+              <button type="button" id="jbQtyPlus" aria-label="زيادة الكمية">+</button>
+              <span class="q" id="jbQtyVal">1</span>
+              <button type="button" id="jbQtyMinus" aria-label="إنقاص الكمية">−</button>
+            </div>
+            <div class="total">الإجمالي: <b id="jbTotalVal">180 <svg class="sar" role="img" aria-label="ريال سعودي"><use href="#sar-symbol"></use></svg></b></div>
+          </div>
+
+          <ul class="details">
+            <li><b>المقاسات</b><span>مقاسات جامبو من <span dir="ltr">3XL</span> إلى <span dir="ltr">6XL</span>.</span></li>
+            <li><b>القصّة</b><span>أوفر سايز واسع.</span></li>
+            <li><b>الخامة</b><span>خامة مريحة.</span></li>
+            <li><b>الألوان</b><span>رمادي، أبيض، عنابي، أسود.</span></li>
+          </ul>
+          <button type="button" class="btn btn-gold" id="orderJumboBtn" style="margin-top:24px;width:100%">اطلب بلوفر الهودي الجامبو — <span id="orderJumboPrice">180 <svg class="sar" role="img" aria-label="ريال سعودي"><use href="#sar-symbol"></use></svg></span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <div class="wrap"><div class="no-results" id="noResults" role="status">
     <b>ما لقينا منتج بهذا الاسم</b><p>جرّب كلمة ثانية، أو اعرض كل المنتجات.</p>
     <button type="button" class="btn btn-gold btn-sm" id="resetFilter">عرض الكل</button>
@@ -1847,6 +1915,14 @@ footer{margin-top:76px;background:#111;color:#fff;padding:52px 0 34px}
     {id:"navy",     name:"كحلي",     img:"assets/light/pants-navy.webp", hq:"assets/hq/pants-navy.jpg",     dot:"#232a3d"}
   ];
   var clstate = {color:CLCOLORS[0], size:"L", qty:1};
+  var JUMBO_SIZES = ["3XL","4XL","5XL","6XL"];
+  var JBCOLORS = [
+    {id:"grey", name:"رمادي", img:"assets/light/jumbo-grey.webp", hq:"assets/hq/jumbo-grey.jpg", dot:"#9aa0a6"},
+    {id:"white", name:"أبيض", img:"assets/light/jumbo-white.webp", hq:"assets/hq/jumbo-white.jpg", dot:"#f2efe8"},
+    {id:"burgundy", name:"عنابي", img:"assets/light/jumbo-burgundy.webp", hq:"assets/hq/jumbo-burgundy.jpg", dot:"#6e3438"},
+    {id:"black", name:"أسود", img:"assets/light/jumbo-black.webp", hq:"assets/hq/jumbo-black.jpg", dot:"#17181c"}
+  ];
+  var jbstate = {color:JBCOLORS[0], size:"4XL", qty:1};
   var active = "set"; /* which product the order form is for */
   var pay = "whatsapp"; /* whatsapp | tabby | tamara — tabby/tamara get 10% off */
   var PAY_NAMES = {whatsapp:"واتساب", tabby:"تابي (tabby)", tamara:"تمارا (tamara)"};
@@ -1858,6 +1934,7 @@ footer{margin-top:76px;background:#111;color:#fff;padding:52px 0 34px}
     if(active==="parachute") return {name:"جاكيت برشوت بمربعات مبطّنة", price:440, color:qstate.color, size:qstate.size, qty:qstate.qty};
     if(active==="trendy") return {name:"جاكيت منفخ برشوت", price:220, color:tstate.color, size:tstate.size, qty:tstate.qty};
     if(active==="classic") return {name:"بنطلون كلاسيك رسمي", price:180, color:clstate.color, size:clstate.size, qty:clstate.qty};
+    if(active==="jumbo") return {name:"بلوفر هودي جامبو", price:180, color:jbstate.color, size:jbstate.size, qty:jbstate.qty};
     return {name:"طقم قطعتين بقماش مخطط", price:PRICE, color:state.color, size:state.size, qty:state.qty};
   }
 
@@ -2020,6 +2097,28 @@ footer{margin-top:76px;background:#111;color:#fff;padding:52px 0 34px}
     document.getElementById("order").scrollIntoView({behavior:"smooth"});
   });
 
+  /* jumbo hoodie controls */
+  var jbThumbs=$("jbThumbs"), jbSwatches=$("jbSwatches"), jbSizesEl=$("jbSizes");
+  JBCOLORS.forEach(function(c){
+    var b=document.createElement("button"); b.type="button"; b.setAttribute("aria-label","لون بلوفر الهودي الجامبو "+c.name);
+    b.innerHTML='<img src="'+c.img+'" data-hq="'+c.hq+'" alt="بلوفر هودي جامبو '+c.name+' مقاسات كبيرة من الجنز الأسود — أمام وخلف"><span>'+c.name+'</span>';
+    b.addEventListener("click",function(){ active="jumbo"; jbstate.color=c; render(); });
+    b.dataset.color=c.id; jbThumbs.appendChild(b);
+    var sw=document.createElement("button"); sw.type="button"; sw.className="swatch";
+    sw.setAttribute("aria-label","اختيار لون بلوفر الهودي الجامبو "+c.name);
+    sw.innerHTML='<span class="dot" style="background:'+c.dot+'"></span>'+c.name;
+    sw.addEventListener("click",function(){ active="jumbo"; jbstate.color=c; render(); });
+    sw.dataset.color=c.id; jbSwatches.appendChild(sw);
+  });
+  JUMBO_SIZES.forEach(function(sz){
+    var b=document.createElement("button"); b.type="button"; b.className="size-btn"; b.textContent=sz;
+    b.addEventListener("click",function(){ active="jumbo"; jbstate.size=sz; render(); });
+    b.dataset.size=sz; jbSizesEl.appendChild(b);
+  });
+  $("jbQtyPlus").addEventListener("click",function(){ active="jumbo"; if(jbstate.qty<10)jbstate.qty++; render(); });
+  $("jbQtyMinus").addEventListener("click",function(){ active="jumbo"; if(jbstate.qty>1)jbstate.qty--; render(); });
+  $("orderJumboBtn").addEventListener("click",function(){ active="jumbo"; render(); document.getElementById("order").scrollIntoView({behavior:"smooth"}); });
+
   var SAR_SVG='<svg class="sar" role="img" aria-label="ريال سعودي"><use href="#sar-symbol"></use></svg>';
   function fmt(n){ return n.toLocaleString("ar-SA-u-nu-latn") + " " + SAR_SVG; }
   function render(){
@@ -2121,6 +2220,13 @@ footer{margin-top:76px;background:#111;color:#fff;padding:52px 0 34px}
     Array.prototype.forEach.call(clSizesEl.children,function(ch){
       ch.classList.toggle("active", ch.dataset.size===clstate.size);
     });
+    /* jumbo hoodie */
+    $("jbMainImg").src=jbstate.color.img; $("jbMainImg").dataset.hq=jbstate.color.hq;
+    $("jbMainImg").alt="بلوفر هودي جامبو "+jbstate.color.name+" مقاسات كبيرة من 3XL إلى 6XL من الجنز الأسود — أمام وخلف صورة كاملة";
+    $("jbColorName").textContent=jbstate.color.name; $("jbSizeName").textContent=jbstate.size; $("jbQtyVal").textContent=jbstate.qty;
+    $("jbTotalVal").innerHTML=fmt(180*jbstate.qty); $("orderJumboPrice").innerHTML=fmt(180*jbstate.qty);
+    [jbThumbs,jbSwatches].forEach(function(el){ Array.prototype.forEach.call(el.children,function(ch){ ch.classList.toggle("active", ch.dataset.color===jbstate.color.id); }); });
+    Array.prototype.forEach.call(jbSizesEl.children,function(ch){ ch.classList.toggle("active", ch.dataset.size===jbstate.size); });
     /* order summary + sticky bar follow the active product */
     var cur=current(), total=cur.price*cur.qty, payTotal=discounted(total);
     $("sumImg").src=cur.color.img; $("sumImg").alt=cur.name+" — "+cur.color.name+" من متجر الجنز الأسود للملابس الرجالية";
@@ -2324,7 +2430,7 @@ footer{margin-top:76px;background:#111;color:#fff;padding:52px 0 34px}
         toast("خصم 10% عند اختيار تابي أو تمارا في الطلب"); return; }
       setCat(cat);
       var n=applyFilter(true);
-      toast(cat==="all" ? "كل المنتجات ("+n+")" : (cat==="sets" ? "الأطقم ("+n+")" : (cat==="pants" ? "البناطيل ("+n+")" : "الجاكيتات ("+n+")")));
+      toast(cat==="all" ? "كل المنتجات ("+n+")" : (cat==="sets" ? "الأطقم ("+n+")" : (cat==="pants" ? "البناطيل ("+n+")" : (cat==="jumbo" ? "المقاسات الجامبو ("+n+")" : "الجاكيتات ("+n+")"))));
     });
   });
   var searchTimer=null;
