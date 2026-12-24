@@ -1847,7 +1847,7 @@ footer{margin-top:76px;background:#111;color:#fff;padding:52px 0 34px}
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastText"></span></div>
-<div class="sticky-bar">
+<div class="sticky-bar" id="stickyBar" style="display:none">
   <div class="sticky-in">
     <div class="sp"><div class="a" id="stickyTotal">420 <svg class="sar" role="img" aria-label="ريال سعودي"><use href="#sar-symbol"></use></svg></div><div class="b" id="stickyMeta">الطقم المخطّط · بني · L</div></div>
     <a class="btn btn-gold" href="#order">اطلب الآن</a>
@@ -1923,7 +1923,8 @@ footer{margin-top:76px;background:#111;color:#fff;padding:52px 0 34px}
     {id:"black", name:"أسود", img:"assets/light/jumbo-black.webp", hq:"assets/hq/jumbo-black.jpg", dot:"#17181c"}
   ];
   var jbstate = {color:JBCOLORS[0], size:"4XL", qty:1};
-  var active = "set"; /* which product the order form is for */
+  var active = "set";
+  document.addEventListener("click",function(e){ if(e.target.closest && e.target.closest(".product-section button")){ window.__userPicked=true; var sb=document.getElementById("stickyBar"); if(sb) sb.style.display=""; } }); /* which product the order form is for */
   var pay = "whatsapp"; /* whatsapp | tabby | tamara — tabby/tamara get 10% off */
   var PAY_NAMES = {whatsapp:"واتساب", tabby:"تابي (tabby)", tamara:"تمارا (tamara)"};
   function discounted(total){ return (pay==="tabby"||pay==="tamara") ? Math.round(total*0.9) : total; }
@@ -2228,6 +2229,7 @@ footer{margin-top:76px;background:#111;color:#fff;padding:52px 0 34px}
     [jbThumbs,jbSwatches].forEach(function(el){ Array.prototype.forEach.call(el.children,function(ch){ ch.classList.toggle("active", ch.dataset.color===jbstate.color.id); }); });
     Array.prototype.forEach.call(jbSizesEl.children,function(ch){ ch.classList.toggle("active", ch.dataset.size===jbstate.size); });
     /* order summary + sticky bar follow the active product */
+    var sb=$("stickyBar"); if(sb && window.__userPicked) sb.style.display="";
     var cur=current(), total=cur.price*cur.qty, payTotal=discounted(total);
     $("sumImg").src=cur.color.img; $("sumImg").alt=cur.name+" — "+cur.color.name+" من متجر الجنز الأسود للملابس الرجالية";
     $("sumName").textContent=cur.name;
