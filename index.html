@@ -1849,7 +1849,7 @@ footer{margin-top:76px;background:#111;color:#fff;padding:52px 0 34px}
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastText"></span></div>
 <div class="sticky-bar" id="stickyBar">
   <div class="sticky-in">
-    <div class="sp"><div class="a" id="stickyTotal" style="display:none">420 <svg class="sar" role="img" aria-label="ريال سعودي"><use href="#sar-symbol"></use></svg></div><div class="b" id="stickyMeta">ثبّت تطبيق الجنز الأسود على جوالك</div></div>
+    <div class="sp"><div class="a" id="stickyTotal" style="display:none">420 <svg class="sar" role="img" aria-label="ريال سعودي"><use href="#sar-symbol"></use></svg></div><div class="b" id="stickyMeta" style="display:none"></div></div>
     <a class="btn btn-gold" href="#order" id="stickyOrderBtn" style="display:none">اطلب الآن</a><button type="button" class="btn btn-gold" id="stickyInstallBtn">ثبّت التطبيق 📱</button>
   </div>
 </div>
@@ -1924,7 +1924,7 @@ footer{margin-top:76px;background:#111;color:#fff;padding:52px 0 34px}
   ];
   var jbstate = {color:JBCOLORS[0], size:"4XL", qty:1};
   var active = "set";
-  document.addEventListener("click",function(e){ if(e.target.closest && e.target.closest(".product-section button")){ window.__userPicked=true; var ib=document.getElementById("stickyInstallBtn"),ob=document.getElementById("stickyOrderBtn"),st=document.getElementById("stickyTotal"); if(ib)ib.style.display="none"; if(ob)ob.style.display=""; if(st)st.style.display=""; } });
+  document.addEventListener("click",function(e){ if(e.target.closest && e.target.closest(".product-section button")){ window.__userPicked=true; var ib=document.getElementById("stickyInstallBtn"),ob=document.getElementById("stickyOrderBtn"),st=document.getElementById("stickyTotal"); if(ib)ib.style.display="none"; if(ob)ob.style.display=""; if(st)st.style.display=""; var sm=$("stickyMeta"); if(sm)sm.style.display=""; } });
   document.addEventListener("click",function(e){ if(e.target.id==="stickyInstallBtn"){ var b=document.getElementById("installBtn"); if(b)b.click(); } }); /* which product the order form is for */
   var pay = "whatsapp"; /* whatsapp | tabby | tamara — tabby/tamara get 10% off */
   var PAY_NAMES = {whatsapp:"واتساب", tabby:"تابي (tabby)", tamara:"تمارا (tamara)"};
@@ -2230,7 +2230,7 @@ footer{margin-top:76px;background:#111;color:#fff;padding:52px 0 34px}
     [jbThumbs,jbSwatches].forEach(function(el){ Array.prototype.forEach.call(el.children,function(ch){ ch.classList.toggle("active", ch.dataset.color===jbstate.color.id); }); });
     Array.prototype.forEach.call(jbSizesEl.children,function(ch){ ch.classList.toggle("active", ch.dataset.size===jbstate.size); });
     /* order summary + sticky bar follow the active product */
-    var sb=$("stickyBar"); if(sb && window.__userPicked){ var ib=$("stickyInstallBtn"),ob=$("stickyOrderBtn"),st=$("stickyTotal"); if(ib)ib.style.display="none"; if(ob)ob.style.display=""; if(st)st.style.display=""; }
+    var sb=$("stickyBar"); if(sb && window.__userPicked){ var ib=$("stickyInstallBtn"),ob=$("stickyOrderBtn"),st=$("stickyTotal"); if(ib)ib.style.display="none"; if(ob)ob.style.display=""; if(st)st.style.display=""; var sm=$("stickyMeta"); if(sm)sm.style.display=""; }
     var cur=current(), total=cur.price*cur.qty, payTotal=discounted(total);
     $("sumImg").src=cur.color.img; $("sumImg").alt=cur.name+" — "+cur.color.name+" من متجر الجنز الأسود للملابس الرجالية";
     $("sumName").textContent=cur.name;
