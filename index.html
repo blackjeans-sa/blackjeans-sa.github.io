@@ -471,7 +471,7 @@
     "@type": "Offer",
     "url": "https://blackjeans-sa.github.io/#trendy",
     "priceCurrency": "SAR",
-    "price": 200,
+    "price": 99,
     "availability": "https://schema.org/InStock",
     "itemCondition": "https://schema.org/NewCondition",
     "seller": {
@@ -2196,8 +2196,8 @@ footer{margin-top:76px;background:#111;color:#fff;padding:52px 0 34px}
     $("tColorName").textContent=tstate.color.name;
     $("tSizeName").textContent=tstate.size;
     $("tQtyVal").textContent=tstate.qty;
-    $("tTotalVal").innerHTML=fmt(200*tstate.qty);
-    $("orderTrendyPrice").innerHTML=fmt(200*tstate.qty);
+    $("tTotalVal").innerHTML=fmt(99*tstate.qty);
+    $("orderTrendyPrice").innerHTML=fmt(99*tstate.qty);
     [tThumbs,tSwatches].forEach(function(el){
       Array.prototype.forEach.call(el.children,function(ch){
         ch.classList.toggle("active", ch.dataset.color===tstate.color.id);
