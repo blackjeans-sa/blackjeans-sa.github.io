@@ -1090,7 +1090,7 @@ footer{margin-top:76px;background:#111;color:#fff;padding:52px 0 34px}
 .rack-bgword{position:absolute;inset:104px 0 auto;text-align:center;font-size:60px;font-weight:900;letter-spacing:5px;line-height:1.05;color:rgba(0,0,0,.05);pointer-events:none}
 .rack-floor{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);width:260px;height:30px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.26),transparent 70%)}
 .rack-item{position:absolute;bottom:28px;left:50%;width:220px;height:385px;margin-left:-110px;transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .45s,filter .45s;text-align:center}
-.rack-item img{max-width:100%;max-height:385px;object-fit:contain;filter:drop-shadow(0 14px 14px rgba(0,0,0,.20))}
+.rack-item img{display:block;margin:0 auto;max-width:100%;max-height:385px;object-fit:contain;filter:drop-shadow(0 14px 14px rgba(0,0,0,.20))}
 .rack-name{font-weight:900;font-size:21px;min-height:30px;color:#111}
 .rack-price{font-weight:900;font-size:19px;color:#111;margin-top:2px}
 .rack-btns{display:flex;justify-content:center;gap:10px;margin-top:12px;flex-wrap:wrap}
@@ -3149,14 +3149,14 @@ footer{margin-top:76px;background:#111;color:#fff;padding:52px 0 34px}
 var i=0,stage=document.getElementById('rackStage');if(!stage)return;var els=[];
 P.forEach(function(p){var d=document.createElement('div');d.className='rack-item';
 d.innerHTML='<img src="'+p.img+'" alt="'+p.n+' من الجنز الأسود" loading="lazy">';stage.appendChild(d);els.push(d)});
-function render(){els.forEach(function(el,j){var o=j-i;
+function render(){els.forEach(function(el,j){var o=j-i;var n=P.length;o=((o%n)+n)%n;if(o>n/2)o-=n;
 el.style.transform='translateX('+(o*122)+'px) scale('+(o===0?1:Math.max(.62,1-Math.abs(o)*.16))+') rotate('+(o*4)+'deg)';
 el.style.opacity=Math.abs(o)>2?0:(o===0?1:.5);el.style.zIndex=10-Math.abs(o);
 el.style.filter=o===0?'none':'grayscale(.8) brightness(.72)'});
 document.getElementById('rackName').textContent=P[i].n;
 document.getElementById('rackPrice').textContent=P[i].p;
 document.getElementById('rackOrder').href=P[i].href}
-function go(d){i=Math.max(0,Math.min(P.length-1,i+d));render()}
+function go(d){i=((i+d)%P.length+P.length)%P.length;render()}
 document.getElementById('rackNext').addEventListener('click',function(){go(1)});
 document.getElementById('rackPrev').addEventListener('click',function(){go(-1)});
 var sx=null;stage.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
