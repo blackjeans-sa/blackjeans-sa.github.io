@@ -1098,6 +1098,57 @@ footer{margin-top:76px;background:#111;color:#fff;padding:52px 0 34px}
 .rack-order{border:0;background:#111;color:#fff;border-radius:999px;padding:10px 26px;font:inherit;font-weight:900;text-decoration:none}
 .rack-hint{color:#888;font-size:12px;margin-top:10px}
 @media(min-width:900px){.rack-stage{height:500px}.rack-item{width:260px;height:440px;margin-left:-130px}.rack-item img{max-height:440px}}
+
+/* COMPACT HOMEPAGE */
+.install-wrap,.promo,.ship-strip,.benefits,.product-section,#order,#size,#branches,#catalog,.sticky-bar,#noResults{display:none!important}
+body{padding-bottom:76px}
+@media(min-width:861px){body{padding-bottom:0}}
+.compact-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0 6px}
+@media(min-width:700px){.compact-grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1024px){.compact-grid{grid-template-columns:repeat(4,1fr)}}
+.c-card{border:1px solid var(--line,#e5e5e0);border-radius:18px;overflow:hidden;background:#fff;cursor:pointer;text-align:right;font:inherit;padding:0;width:100%}
+.c-card img{width:100%;height:230px;object-fit:cover;display:block;background:#f6f6f4}
+@media(max-width:560px){.c-card img{height:195px}}
+.c-body{padding:11px 13px 13px}
+.c-name{font-weight:800;font-size:15px;line-height:1.45;min-height:42px;color:#111}
+.c-colors{color:#777;font-size:12.5px;margin-top:2px}
+.c-price{margin:7px 0 10px;font-weight:900;font-size:17px;color:#111}
+.c-price s{color:#aaa;font-weight:400;font-size:14px}
+.c-badge{display:inline-block;background:#111;color:#fff;font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;margin-bottom:6px}
+.c-order{display:block;text-align:center;background:#111;color:#fff;border-radius:999px;padding:10px;font-weight:800;font-size:14px}
+.c-trust{text-align:center;color:#555;font-size:13.5px;padding:16px 8px 4px;line-height:1.9}
+.c-branches{margin:14px 0 26px}
+.c-branches h2{font-size:20px;font-weight:900;margin:0 0 8px}
+.c-branch{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 2px;border-bottom:1px solid #f0f0ee;font-size:14.5px}
+.c-branch small{color:#777}
+.c-branch a{font-weight:800;color:#111;text-decoration:none;white-space:nowrap}
+.c-nav{position:fixed;bottom:0;inset-inline:0;z-index:70;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-top:1px solid #e8e8e4;display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+.c-nav button{background:none;border:0;font:inherit;font-weight:800;font-size:13.5px;color:#111;cursor:pointer;padding:6px 10px}
+@media(min-width:861px){.c-nav{display:none}}
+.c-sheet-back{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:80;display:none}
+.c-sheet-back.open{display:block}
+.c-sheet{position:fixed;inset:auto 0 0 0;z-index:81;background:#fff;border-radius:22px 22px 0 0;max-height:92vh;overflow:auto;padding:18px;max-width:560px;margin:auto;transform:translateY(105%);transition:transform .35s cubic-bezier(.22,1,.36,1);box-sizing:border-box}
+.c-sheet.open{transform:none}
+.c-sheet .top{display:flex;gap:14px}
+.c-sheet .top img{width:88px;height:116px;object-fit:cover;border-radius:14px;background:#f6f6f4}
+.c-sheet h3{margin:0;font-size:19px;font-weight:900}
+.c-close{margin-inline-start:auto;background:#f2f2f0;border:0;border-radius:50%;width:34px;height:34px;font-size:16px;cursor:pointer;flex:none}
+.c-label{font-weight:800;margin:16px 0 8px;font-size:14.5px}
+.c-pills{display:flex;gap:8px;flex-wrap:wrap}
+.c-pill{border:1.5px solid #ddd;background:#fff;border-radius:999px;padding:9px 18px;font:inherit;font-size:14px;cursor:pointer}
+.c-pill.on{background:#111;color:#fff;border-color:#111}
+.c-pill:disabled{opacity:.4;cursor:not-allowed}
+.c-row{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+.c-qty button{width:36px;height:36px;border-radius:50%;border:1px solid #ddd;background:#fff;font-size:18px;cursor:pointer}
+.c-qty b{display:inline-block;width:36px;text-align:center}
+.c-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.c-fields input{width:100%;box-sizing:border-box;padding:12px;border:1.5px solid #e0e0da;border-radius:12px;font:inherit;font-size:14.5px}
+.c-fields input.err{border-color:#c0392b}
+.c-total{display:flex;justify-content:space-between;font-size:17px;margin-top:16px}
+.c-submit{width:100%;background:#111;color:#fff;border:0;border-radius:999px;padding:15px;font:inherit;font-weight:900;font-size:16px;margin-top:14px;cursor:pointer}
+.c-note{text-align:center;color:#888;font-size:12.5px;margin-top:9px;line-height:1.8}
+.c-msg{display:none;color:#c0392b;font-size:13px;margin-top:8px;text-align:center}
+.c-msg.show{display:block}
 </style>
 </head>
 <body>
@@ -1120,9 +1171,9 @@ footer{margin-top:76px;background:#111;color:#fff;padding:52px 0 34px}
       <div class="head-icons">
       <a class="icon-btn search-ic" href="#shop-tools" aria-label="ابحث عن منتج"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></a>
       <button type="button" class="icon-btn" id="favHeadBtn" aria-label="المفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8z"/></svg><span class="count" id="favCount">0</span></button>
-      <a class="icon-btn" href="#order" aria-label="طلبك الحالي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M5 8h14l-1.2 12.2a1.8 1.8 0 0 1-1.8 1.6H8a1.8 1.8 0 0 1-1.8-1.6L5 8z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg><span class="count" id="cartCount">1</span></a>
+      <a class="icon-btn" href="#compactHome" aria-label="طلبك الحالي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M5 8h14l-1.2 12.2a1.8 1.8 0 0 1-1.8 1.6H8a1.8 1.8 0 0 1-1.8-1.6L5 8z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg><span class="count" id="cartCount">1</span></a>
     </div>
-      <a class="btn btn-gold btn-sm" href="#order">اطلب الآن</a>
+      <a class="btn btn-gold btn-sm" href="#compactHome">اطلب الآن</a>
     </nav>
   </div>
 </header>
@@ -1157,6 +1208,55 @@ footer{margin-top:76px;background:#111;color:#fff;padding:52px 0 34px}
     </div>
     <div class="rack-hint">اسحب يمين ويسار · الطقم كامل من فوق لين تحت</div>
   </section></div>
+
+
+  <!-- COMPACT HOMEPAGE -->
+  <div class="wrap" id="compactHome">
+    <div class="compact-grid" id="compactGrid"></div>
+    <div class="c-trust">شحن خارج الرياض عبر أرامكس خلال 2–3 أيام · داخل الرياض: تفضّل بزيارة أقرب فرع<br>خصم 10% عند الطلب عبر تابي أو تمارا (لا يشمل عرض 99)</div>
+    <section class="c-branches" id="compactBranches" aria-label="فروع الجنز الأسود في الرياض">
+      <h2>فروعنا في الرياض</h2>
+      <div class="c-branch"><span><b>الروضة 1</b> <small>بجانب صيدلية الدواء · مخرج 11، شارع عبدالرحمن الغافقي</small></span><a href="https://maps.app.goo.gl/gZvfLhVWTqESJUaP8" target="_blank" rel="noopener">الاتجاهات ←</a></div>
+      <div class="c-branch"><span><b>الروضة 2</b> <small>بجانب العربية للعود · حي الروضة</small></span><a href="https://maps.app.goo.gl/rzdEhz3SJMrgvifG9" target="_blank" rel="noopener">الاتجاهات ←</a></div>
+      <div class="c-branch"><span><b>إشبيليا</b> <small>طريق الإمام عبدالله بن سعود بن عبدالعزيز الفرعي</small></span><a href="https://maps.app.goo.gl/XM9UCkLHBaNgCNPQ9" target="_blank" rel="noopener">الاتجاهات ←</a></div>
+      <div class="c-branch"><span><b>العارض</b> <small>شارع ريحانة بنت زيد</small></span><a href="https://maps.app.goo.gl/ebp5dmZJzMCozNGS7" target="_blank" rel="noopener">الاتجاهات ←</a></div>
+    </section>
+  </div>
+  <nav class="c-nav" aria-label="تنقل سريع">
+    <button type="button" data-nav="top">الرئيسية</button>
+    <button type="button" data-nav="grid">القطع</button>
+    <button type="button" data-nav="size">مقاسي</button>
+    <button type="button" data-nav="branches">فروعنا</button>
+  </nav>
+  <div class="c-sheet-back" id="cBack"></div>
+  <div class="c-sheet" id="cSheet" role="dialog" aria-modal="true" aria-label="طلب سريع">
+    <div class="top"><img id="cImg" alt=""><div><h3 id="cName"></h3><div id="cPrice" style="margin-top:6px;font-weight:900;font-size:18px"></div><div id="cMeta" style="color:#777;font-size:13px;margin-top:4px"></div></div><button type="button" class="c-close" id="cClose" aria-label="إغلاق">✕</button></div>
+    <div class="c-label">اللون</div><div class="c-pills" id="cColors"></div>
+    <div class="c-label">المقاس <span style="color:#888;font-weight:400;font-size:12.5px">(قصّة أوفر سايز: خذ أصغر من مقاسك المعتاد)</span></div><div class="c-pills" id="cSizes"></div>
+    <div class="c-label">طريقة الدفع</div><div class="c-pills" id="cPays"></div>
+    <div class="c-row"><b>الكمية</b><span class="c-qty"><button type="button" id="cMinus">−</button><b id="cQty">1</b><button type="button" id="cPlus">+</button></span></div>
+    <div class="c-label">بياناتك</div>
+    <div class="c-fields">
+      <input id="cFName" placeholder="الاسم" autocomplete="name">
+      <input id="cFPhone" placeholder="رقم الجوال" inputmode="tel" autocomplete="tel">
+      <input id="cFCity" placeholder="المدينة">
+      <input id="cFDistrict" placeholder="الحي">
+    </div>
+    <div class="c-msg" id="cMsg">اكتب الاسم ورقم جوال صحيح عشان نأكد طلبك</div>
+    <div class="c-total"><span>الإجمالي</span><b id="cTotal"></b></div>
+    <button type="button" class="c-submit" id="cSubmit">اطلب واتساب</button>
+    <div class="c-note" id="cNote"></div>
+  </div>
+  <div class="c-sheet" id="cCalc" role="dialog" aria-modal="true" aria-label="حاسبة المقاس">
+    <div class="top"><div><h3>ما تعرف مقاسك؟</h3><div style="color:#777;font-size:13px;margin-top:4px">نقترح لك مقاس الأوفر سايز المناسب</div></div><button type="button" class="c-close" id="cCalcClose" aria-label="إغلاق">✕</button></div>
+    <div class="c-fields" style="margin-top:16px">
+      <input id="cWeight" type="number" inputmode="numeric" placeholder="وزنك (كجم)">
+      <input id="cHeight" type="number" inputmode="numeric" placeholder="طولك (سم)">
+    </div>
+    <button type="button" class="c-submit" id="cCalcBtn">احسب مقاسي</button>
+    <div id="cCalcOut" style="text-align:center;font-weight:900;font-size:18px;margin-top:14px"></div>
+    <div class="c-note">النتيجة اقتراح تقريبي يساعدك تختار، والمقاس النهائي حسب راحتك بالقياس بالفرع أو تأكيدنا لك بالواتساب.</div>
+  </div>
 
   <!-- INSTALL APP (PWA) -->
   <div class="wrap install-wrap" id="installWrap">
@@ -3133,6 +3233,157 @@ var sx=null;stage.addEventListener('touchstart',function(e){sx=e.touches[0].clie
 stage.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;
 if(Math.abs(dx)>35)go(dx<0?1:-1);sx=null},{passive:true});
 render()})();
+</script>
+
+<script>
+/* COMPACT HOMEPAGE logic */
+(function(){
+var L='assets/light/';
+var P=[
+{n:'طقم قطعتين مخطط',p:420,cat:'sets',sizes:['S','M','L','XL','XXL'],colors:[['بني','set-brown.webp'],['فحمي','set-charcoal.webp'],['عنابي','set-burgundy.webp'],['كحلي','set-navy.webp']]},
+{n:'جاكيت ليموني / رمادي',p:330,cat:'jackets',sizes:['M','L','XL','2XL'],colors:[['ليموني','jacket-lime.webp'],['رمادي','jacket-grey.webp']]},
+{n:'جاكيت منفخ ضد المطر',p:230,cat:'jackets',sizes:['M','L','XL','2XL'],colors:[['سماوي','rain-sky.webp']]},
+{n:'جاكيت منفخ بيج',p:240,cat:'jackets',sizes:['M','L','XL','2XL'],colors:[['بيج','puffer-beige.webp']]},
+{n:'جاكيت برشوت',p:330,cat:'jackets',sizes:['M','L','XL','2XL'],colors:[['أبيض','parachute-white.webp'],['أسود','parachute-black.webp']]},
+{n:'جاكيت منفخ برشوت TRENDY',p:99,old:200,cat:'jackets',noDisc:true,sizes:['M','L','XL','2XL'],colors:[['زيتوني','trendy-olive.webp'],['أسود','trendy-black.webp']]},
+{n:'بنطلون كلاسيك رسمي',p:180,cat:'pants',sizes:['S','M','L','XL','2XL'],colors:[['فحمي','pants-charcoal.webp'],['بني','pants-brown.webp'],['كحلي','pants-navy.webp']]},
+{n:'بلوفر هودي جامبو',p:180,cat:'jumbo',sizes:['3XL','4XL','5XL','6XL'],colors:[['رمادي','jumbo-grey.webp'],['أبيض','jumbo-white.webp'],['عنابي','jumbo-burgundy.webp'],['أسود','jumbo-black.webp']]},
+{n:'سويتر صوف قطعتين في واحد',p:200,cat:'sets',sizes:['S','M','L','XL','2XL'],colors:[['عنابي','cardigan-burgundy.webp'],['أخضر تركوازي','cardigan-teal.webp'],['أسود','cardigan-black.webp']]}];
+var grid=document.getElementById('compactGrid'); if(!grid)return;
+var curCat='all',query='';
+function cardHTML(x,i){
+ return '<button type="button" class="c-card" data-i="'+i+'"><img src="'+L+x.colors[0][1]+'" alt="'+x.n+' من الجنز الأسود" loading="lazy"><span class="c-body" style="display:block">'
+ +(x.old?'<span class="c-badge">عرض خاص</span>':'')
+ +'<span class="c-name" style="display:block">'+x.n+'</span>'
+ +'<span class="c-colors" style="display:block">'+x.colors.map(function(c){return c[0]}).join(' · ')+' · '+x.sizes[0]+'–'+x.sizes[x.sizes.length-1]+'</span>'
+ +'<span class="c-price" style="display:block">'+x.p+' ⃁'+(x.old?' <s>'+x.old+' ⃁</s>':'')+'</span>'
+ +'<span class="c-order">اطلبها</span></span></button>';
+}
+function renderGrid(){
+ grid.innerHTML=P.map(function(x,i){
+  if(curCat!=='all'&&x.cat!==curCat)return '';
+  if(query&&(x.n+' '+x.colors.map(function(c){return c[0]}).join(' ')).indexOf(query)<0)return '';
+  return cardHTML(x,i);
+ }).join('')||'<div style="grid-column:1/-1;text-align:center;color:#777;padding:26px">ما لقينا قطعة بهذا الاسم — جرّب كلمة ثانية</div>';
+ Array.prototype.forEach.call(grid.querySelectorAll('.c-card'),function(b){
+  b.addEventListener('click',function(){openSheet(+b.dataset.i,0)});
+ });
+}
+renderGrid();
+/* category chips + search filter the compact grid (capture: stop old hidden-section handlers) */
+Array.prototype.forEach.call(document.querySelectorAll('.cat-btn'),function(b){
+ b.addEventListener('click',function(e){
+  e.stopPropagation(); e.preventDefault();
+  var cat=b.dataset.cat;
+  if(cat==='size'){openCalc();return}
+  if(cat==='branches'){document.getElementById('compactBranches').scrollIntoView({behavior:'smooth'});return}
+  if(cat==='pay'){grid.scrollIntoView({behavior:'smooth'});return}
+  curCat=cat;
+  Array.prototype.forEach.call(document.querySelectorAll('.cat-btn'),function(x){
+   var on=x.dataset.cat===cat; x.classList.toggle('active',on); x.setAttribute('aria-pressed',on?'true':'false');
+  });
+  renderGrid(); grid.scrollIntoView({behavior:'smooth',block:'start'});
+ },true);
+});
+var si=document.getElementById('searchInput');
+if(si)si.addEventListener('input',function(){query=si.value.trim();renderGrid()});
+/* order sheet */
+var sel={i:0,ci:0,size:'',qty:1,pay:'cash'};
+var back=document.getElementById('cBack'),sheet=document.getElementById('cSheet'),calc=document.getElementById('cCalc');
+function show(el){back.classList.add('open');el.classList.add('open')}
+function hideAll(){back.classList.remove('open');sheet.classList.remove('open');calc.classList.remove('open')}
+back.addEventListener('click',hideAll);
+document.getElementById('cClose').addEventListener('click',hideAll);
+document.getElementById('cCalcClose').addEventListener('click',hideAll);
+function pill(t,on,fn,dis){return '<button type="button" class="c-pill'+(on?' on':'')+'" '+(dis?'disabled':'')+' onclick="'+fn+'">'+t+'</button>'}
+window.__cSet=function(k,v){sel[k]=v;renderSheet()};
+function totals(){var x=P[sel.i],base=x.p*sel.qty,disc=(sel.pay==='install'&&!x.noDisc)?Math.round(base*0.9):base;return{base:base,total:disc}}
+function renderSheet(){
+ var x=P[sel.i],t=totals();
+ document.getElementById('cImg').src=L+x.colors[sel.ci][1];
+ document.getElementById('cImg').alt=x.n+' — '+x.colors[sel.ci][0];
+ document.getElementById('cName').textContent=x.n;
+ document.getElementById('cPrice').innerHTML=x.p+' ⃁'+(x.old?' <s style="color:#aaa;font-size:15px">'+x.old+' ⃁</s>':'');
+ document.getElementById('cMeta').textContent=x.noDisc?'عرض خاص · لا يشمل تابي وتمارا':'قصّة أوفر سايز';
+ document.getElementById('cColors').innerHTML=x.colors.map(function(c,j){return pill(c[0],j===sel.ci,"__cSet('ci',"+j+")")}).join('');
+ document.getElementById('cSizes').innerHTML=x.sizes.map(function(z){return pill(z,z===sel.size,"__cSet('size','"+z+"')")}).join('');
+ document.getElementById('cPays').innerHTML=
+   pill('كاش / شبكة',sel.pay==='cash',"__cSet('pay','cash')")
+  +pill(x.noDisc?'تابي / تمارا (لا يشمل العرض)':'تابي / تمارا · خصم 10%',sel.pay==='install',"__cSet('pay','install')",!!x.noDisc);
+ document.getElementById('cQty').textContent=sel.qty;
+ document.getElementById('cTotal').textContent=t.total+' ⃁'+(t.total<t.base?' (قبل الخصم '+t.base+' ⃁)':'');
+ document.getElementById('cNote').textContent='شحن خارج الرياض عبر أرامكس خلال 2–3 أيام · داخل الرياض: زيارة أقرب فرع';
+}
+function openSheet(i,ci){
+ sel={i:i,ci:ci||0,size:P[i].sizes[Math.min(1,P[i].sizes.length-1)],qty:1,pay:'cash'};
+ document.getElementById('cMsg').classList.remove('show');
+ renderSheet(); show(sheet);
+}
+window.__cOpen=openSheet;
+document.getElementById('cMinus').addEventListener('click',function(){sel.qty=Math.max(1,sel.qty-1);renderSheet()});
+document.getElementById('cPlus').addEventListener('click',function(){sel.qty++;renderSheet()});
+document.getElementById('cSubmit').addEventListener('click',function(){
+ var x=P[sel.i],t=totals();
+ var name=document.getElementById('cFName').value.trim(),
+     phone=document.getElementById('cFPhone').value.trim(),
+     city=document.getElementById('cFCity').value.trim(),
+     district=document.getElementById('cFDistrict').value.trim();
+ var digits=phone.replace(/\D/g,'');
+ var ok=name.length>0&&digits.length>=9;
+ document.getElementById('cFName').classList.toggle('err',!name);
+ document.getElementById('cFPhone').classList.toggle('err',digits.length<9);
+ document.getElementById('cMsg').classList.toggle('show',!ok);
+ if(!ok)return;
+ var payName=sel.pay==='install'?'تابي / تمارا':'كاش / شبكة';
+ var interest=x.n+' — القصّة: أوفر سايز — اللون: '+x.colors[sel.ci][0]+' — المقاس: '+sel.size+' — الكمية: '+sel.qty+' — السعر: '+t.base+' ريال — الدفع: '+payName+(t.total<t.base?' (خصم 10% — الإجمالي بعد الخصم: '+t.total+' ريال)':'');
+ try{
+  var body=new URLSearchParams();
+  body.append('entry.814373607',JSON.stringify({name:name,phone:phone,city:city,district:district,interest:interest}));
+  fetch('https://docs.google.com/forms/d/e/1FAIpQLScTKqrDGDQlvq97f44Pyr5snJcdC4gh9jY75T7Z6Oj8UgZGpg/formResponse',{method:'POST',mode:'no-cors',body:body}).catch(function(){});
+ }catch(err){/* never block WhatsApp */}
+ var lines=['السلام عليكم، أبغى أطلب من متجر الجنز الأسود:','','المنتج: '+x.n,'القصّة: أوفر سايز','اللون: '+x.colors[sel.ci][0],'المقاس: '+sel.size,'الكمية: '+sel.qty,'طريقة الدفع: '+payName];
+ if(t.total<t.base){lines.push('الإجمالي قبل الخصم: '+t.base+' ريال');lines.push('خصم 10% (تابي/تمارا): −'+(t.base-t.total)+' ريال');lines.push('الإجمالي بعد الخصم: '+t.total+' ريال');lines.push('أبغى أقسّط مشترياتي — أرسلوا لي رابط الدفع من فضلكم.')}
+ else lines.push('الإجمالي: '+t.total+' ريال');
+ lines.push('','الاسم: '+name,'الجوال: '+phone);
+ if(city)lines.push('المدينة: '+city);
+ if(district)lines.push('الحي: '+district);
+ lines.push('الشحن/الاستلام: خارج الرياض عبر أرامكس خلال 2–3 أيام، وداخل الرياض زيارة أقرب فرع.');
+ window.open('https://wa.me/966503079545?text='+encodeURIComponent(lines.join('\n')),'_blank');
+});
+/* rack order opens sheet for that piece */
+var rackMap={'#product':[0,null],'#pants':[6,0],'#cardigan':[8,0],'#jacket':[1,0],'#trendy':[5,0]};
+var ro=document.getElementById('rackOrder');
+if(ro)ro.addEventListener('click',function(e){
+ e.preventDefault();
+ var href=ro.getAttribute('href'),m=rackMap[href]||[0,0];
+ var ci=m[1];
+ if(href==='#product'){var nm=(document.getElementById('rackName')||{}).textContent||'';
+  ci=0;P[0].colors.forEach(function(c,j){if(nm.indexOf(c[0])>-1)ci=j});}
+ openSheet(m[0],ci||0);
+});
+/* size calculator sheet */
+function openCalc(){show(calc)}
+window.__cCalc=openCalc;
+document.getElementById('cCalcBtn').addEventListener('click',function(){
+ var w=parseFloat(document.getElementById('cWeight').value),h=parseFloat(document.getElementById('cHeight').value);
+ var out=document.getElementById('cCalcOut');
+ if(!w||!h){out.textContent='اكتب وزنك وطولك أول';return}
+ var bmi=w/Math.pow(h/100,2),s;
+ if(w>=105||bmi>=33)s='3XL–6XL (قسم الجامبو)';
+ else if(bmi<19)s='S';else if(bmi<22.5)s='M';else if(bmi<26)s='L';else if(bmi<29.5)s='XL';else s='XXL / 2XL';
+ out.textContent='مقاسك المقترح بالأوفر سايز: '+s;
+});
+/* bottom nav */
+Array.prototype.forEach.call(document.querySelectorAll('.c-nav button'),function(b){
+ b.addEventListener('click',function(){
+  var v=b.dataset.nav;
+  if(v==='top')window.scrollTo({top:0,behavior:'smooth'});
+  else if(v==='grid')grid.scrollIntoView({behavior:'smooth'});
+  else if(v==='size')openCalc();
+  else if(v==='branches')document.getElementById('compactBranches').scrollIntoView({behavior:'smooth'});
+ });
+});
+})();
 </script>
 </body>
 </html>
