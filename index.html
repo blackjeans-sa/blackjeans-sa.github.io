@@ -989,7 +989,7 @@ footer{margin-top:76px;background:#111;color:#fff;padding:52px 0 34px}
 @media(max-width:640px){.install-bar{flex-wrap:wrap;gap:12px;padding:16px}
   .install-ic{width:48px;height:48px}.install-txt{flex:1 1 calc(100% - 112px)}
   .install-txt strong{font-size:17px}.install-btn{flex:1 1 100%;order:3}}
-@media(display-mode:standalone){.install-wrap{display:none!important}}
+@media(display-mode:standalone){.install-wrap,#stickyInstallBtn{display:none!important}}
 .install-modal{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center;padding:16px;
   padding-bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .install-modal[hidden]{display:none!important}
@@ -1979,7 +1979,7 @@ footer{margin-top:76px;background:#111;color:#fff;padding:52px 0 34px}
   ];
   var cdstate = {color:CDCOLORS[0], size:"M", qty:1};
   var active = "set";
-  document.addEventListener("click",function(e){ if(e.target.closest && e.target.closest(".product-section button")){ window.__userPicked=true; var ib=document.getElementById("stickyInstallBtn"),ob=document.getElementById("stickyOrderBtn"),st=document.getElementById("stickyTotal"); if(ib)ib.style.display="none"; if(ob)ob.style.display=""; if(st)st.style.display=""; var sm=$("stickyMeta"); if(sm)sm.style.display=""; } });
+  document.addEventListener("click",function(e){ if(e.target.closest && e.target.closest(".product-section button")){ window.__userPicked=true; var ib=document.getElementById("stickyInstallBtn"),ob=document.getElementById("stickyOrderBtn"),st=document.getElementById("stickyTotal"); if(ib)ib.style.display="none"; var sbar2=document.getElementById("stickyBar"); if(sbar2)sbar2.style.display=""; if(ob)ob.style.display=""; if(st)st.style.display=""; var sm=$("stickyMeta"); if(sm)sm.style.display=""; } });
   document.addEventListener("click",function(e){ if(e.target.id==="stickyInstallBtn"){ var b=document.getElementById("installBtn"); if(b)b.click(); } }); /* which product the order form is for */
   var pay = "whatsapp"; /* whatsapp | tabby | tamara — tabby/tamara get 10% off */
   var PAY_NAMES = {whatsapp:"واتساب", tabby:"تابي (tabby)", tamara:"تمارا (tamara)"};
@@ -2312,7 +2312,7 @@ footer{margin-top:76px;background:#111;color:#fff;padding:52px 0 34px}
     Array.prototype.forEach.call(cdSizesEl.children,function(ch){ ch.classList.toggle("active", ch.dataset.size===cdstate.size); });
     Array.prototype.forEach.call(jbSizesEl.children,function(ch){ ch.classList.toggle("active", ch.dataset.size===jbstate.size); });
     /* order summary + sticky bar follow the active product */
-    var sb=$("stickyBar"); if(sb && window.__userPicked){ var ib=$("stickyInstallBtn"),ob=$("stickyOrderBtn"),st=$("stickyTotal"); if(ib)ib.style.display="none"; if(ob)ob.style.display=""; if(st)st.style.display=""; var sm=$("stickyMeta"); if(sm)sm.style.display=""; }
+    var sb=$("stickyBar"); if(sb && window.__userPicked){ var ib=$("stickyInstallBtn"),ob=$("stickyOrderBtn"),st=$("stickyTotal"); if(ib)ib.style.display="none"; var sbar2=document.getElementById("stickyBar"); if(sbar2)sbar2.style.display=""; if(ob)ob.style.display=""; if(st)st.style.display=""; var sm=$("stickyMeta"); if(sm)sm.style.display=""; }
     var cur=current(), total=cur.price*cur.qty, payTotal=discounted(total);
     $("sumImg").src=cur.color.img; $("sumImg").alt=cur.name+" — "+cur.color.name+" من متجر الجنز الأسود للملابس الرجالية";
     $("sumName").textContent=cur.name;
@@ -2571,7 +2571,7 @@ footer{margin-top:76px;background:#111;color:#fff;padding:52px 0 34px}
   var isStandalone =
     (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
     window.navigator.standalone===true;
-  if(isStandalone){ wrap.hidden=true; return; }
+  if(isStandalone){ wrap.hidden=true; var sib=document.getElementById("stickyInstallBtn"); if(sib)sib.style.display="none"; var sbar=document.getElementById("stickyBar"); if(sbar&&!window.__userPicked)sbar.style.display="none"; return; }
 
   var ua=window.navigator.userAgent||"";
   var isIOS=/iphone|ipad|ipod/i.test(ua) ||
@@ -2587,6 +2587,7 @@ footer{margin-top:76px;background:#111;color:#fff;padding:52px 0 34px}
     deferredPrompt=null;
     wrap.hidden=true;
     modal.hidden=true;
+    var sib2=document.getElementById("stickyInstallBtn"); if(sib2)sib2.style.display="none";
     var t=document.getElementById("toast"), tt=document.getElementById("toastText");
     if(t&&tt){ tt.textContent="تم تثبيت تطبيق الجنز الأسود على جهازك"; t.classList.add("show");
       setTimeout(function(){ t.classList.remove("show"); },3000); }
