@@ -1082,6 +1082,22 @@ footer{margin-top:76px;background:#111;color:#fff;padding:52px 0 34px}
 .js .reveal.in{transform:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}
   .js .reveal{opacity:1;transform:none}}
+
+.rack-sec{margin:18px auto 6px;background:radial-gradient(ellipse at 50% 20%,#fff 0%,#f4f4f2 62%,#e9e9e5 100%);border:1px solid #e3e3de;border-radius:22px;padding:18px 10px 16px;overflow:hidden;text-align:center}
+.rack-kicker{font-size:12px;letter-spacing:3px;color:#777;font-weight:700}
+.rack-title{font-size:26px;font-weight:900;margin:4px 0 0;color:#111}
+.rack-stage{position:relative;height:440px;touch-action:pan-y;overflow:hidden}
+.rack-bgword{position:absolute;inset:104px 0 auto;text-align:center;font-size:60px;font-weight:900;letter-spacing:5px;line-height:1.05;color:rgba(0,0,0,.05);pointer-events:none}
+.rack-floor{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);width:260px;height:30px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.26),transparent 70%)}
+.rack-item{position:absolute;bottom:28px;left:50%;width:220px;height:385px;margin-left:-110px;transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .45s,filter .45s;text-align:center}
+.rack-item img{max-width:100%;max-height:385px;object-fit:contain;filter:drop-shadow(0 14px 14px rgba(0,0,0,.20))}
+.rack-name{font-weight:900;font-size:21px;min-height:30px;color:#111}
+.rack-price{font-weight:900;font-size:19px;color:#111;margin-top:2px}
+.rack-btns{display:flex;justify-content:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.rack-btn{border:1px solid #ccc;background:#fff;color:#111;border-radius:999px;padding:10px 22px;font:inherit;font-weight:800;cursor:pointer}
+.rack-order{border:0;background:#111;color:#fff;border-radius:999px;padding:10px 26px;font:inherit;font-weight:900;text-decoration:none}
+.rack-hint{color:#888;font-size:12px;margin-top:10px}
+@media(min-width:900px){.rack-stage{height:500px}.rack-item{width:260px;height:440px;margin-left:-130px}.rack-item img{max-height:440px}}
 </style>
 </head>
 <body>
@@ -1122,6 +1138,25 @@ footer{margin-top:76px;background:#111;color:#fff;padding:52px 0 34px}
       </label>
     </div>
   </div>
+
+
+  <!-- INTERACTIVE RACK -->
+  <div class="wrap"><section class="rack-sec" aria-label="قلّب قطع الجنز الأسود">
+    <div class="rack-kicker">الجنز الأسود · BLACK JEANS</div>
+    <div class="rack-title">قلّب القطع بيدك</div>
+    <div class="rack-stage" id="rackStage">
+      <div class="rack-bgword" aria-hidden="true">BLACK<br>JEANS</div>
+      <div class="rack-floor" aria-hidden="true"></div>
+    </div>
+    <div class="rack-name" id="rackName"></div>
+    <div class="rack-price" id="rackPrice"></div>
+    <div class="rack-btns">
+      <button type="button" class="rack-btn" id="rackPrev">السابق</button>
+      <a class="rack-order" id="rackOrder" href="#product">اطلبها</a>
+      <button type="button" class="rack-btn" id="rackNext">التالي</button>
+    </div>
+    <div class="rack-hint">اسحب يمين ويسار · الطقم كامل من فوق لين تحت</div>
+  </section></div>
 
   <!-- INSTALL APP (PWA) -->
   <div class="wrap install-wrap" id="installWrap">
@@ -3099,6 +3134,35 @@ footer{margin-top:76px;background:#111;color:#fff;padding:52px 0 34px}
     });
   }
 })();
+</script>
+
+<script>
+(function(){var P=[
+{n:'طقم قطعتين مخطط — بني',p:'420 ⃁ · S–XXL',img:'assets/rack/set-brown.webp',href:'#product'},
+{n:'طقم قطعتين مخطط — فحمي',p:'420 ⃁ · S–XXL',img:'assets/rack/set-charcoal.webp',href:'#product'},
+{n:'طقم قطعتين مخطط — عنابي',p:'420 ⃁ · S–XXL',img:'assets/rack/set-burgundy.webp',href:'#product'},
+{n:'طقم قطعتين مخطط — كحلي',p:'420 ⃁ · S–XXL',img:'assets/rack/set-navy.webp',href:'#product'},
+{n:'بنطلون كلاسيك رسمي — فحمي',p:'180 ⃁ · S–2XL',img:'assets/rack/pants-charcoal.webp',href:'#pants'},
+{n:'سويتر صوف قطعتين في واحد — عنابي',p:'200 ⃁ · S–2XL',img:'assets/rack/cardigan-burgundy.webp',href:'#cardigan'},
+{n:'جاكيت — ليموني',p:'330 ⃁ · M–2XL',img:'assets/rack/jacket-lime.webp',href:'#jacket'},
+{n:'جاكيت TRENDY — زيتوني',p:'عرض 99 ⃁ بدل 200 · M–2XL',img:'assets/rack/trendy-olive.webp',href:'#trendy'}];
+var i=0,stage=document.getElementById('rackStage');if(!stage)return;var els=[];
+P.forEach(function(p){var d=document.createElement('div');d.className='rack-item';
+d.innerHTML='<img src="'+p.img+'" alt="'+p.n+' من الجنز الأسود" loading="lazy">';stage.appendChild(d);els.push(d)});
+function render(){els.forEach(function(el,j){var o=j-i;
+el.style.transform='translateX('+(o*122)+'px) scale('+(o===0?1:Math.max(.62,1-Math.abs(o)*.16))+') rotate('+(o*4)+'deg)';
+el.style.opacity=Math.abs(o)>2?0:(o===0?1:.5);el.style.zIndex=10-Math.abs(o);
+el.style.filter=o===0?'none':'grayscale(.8) brightness(.72)'});
+document.getElementById('rackName').textContent=P[i].n;
+document.getElementById('rackPrice').textContent=P[i].p;
+document.getElementById('rackOrder').href=P[i].href}
+function go(d){i=Math.max(0,Math.min(P.length-1,i+d));render()}
+document.getElementById('rackNext').addEventListener('click',function(){go(1)});
+document.getElementById('rackPrev').addEventListener('click',function(){go(-1)});
+var sx=null;stage.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+stage.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;
+if(Math.abs(dx)>35)go(dx<0?1:-1);sx=null},{passive:true});
+render()})();
 </script>
 </body>
 </html>
