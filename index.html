@@ -677,9 +677,14 @@ section{padding:14px 16px}
 .body{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
 .body h3{font-size:19px;font-weight:900;line-height:1.5;min-height:3em}
 .meta{color:var(--mut);font-size:13px;font-weight:700;margin-top:5px;line-height:1.8;min-height:3.6em}
-.dots{display:flex;gap:6px;margin-top:10px;min-height:17px}
+.dots{display:flex;gap:9px;margin-top:12px;min-height:34px;align-items:center;flex-wrap:wrap}
 .body .actions{margin-top:auto;padding-top:15px}
-.dot{width:17px;height:17px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.dot{width:34px;height:34px;flex:none;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--line);padding:0;transition:transform .15s,box-shadow .15s}
+.dot:active{transform:scale(.9)}
+.dot.on{box-shadow:0 0 0 2px #fff,0 0 0 4.5px var(--ink);transform:scale(1.08)}
+.dot:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.color-name{font-size:13.5px;font-weight:900;margin-inline-start:2px}
+.ph img{transition:opacity .18s}
 .order{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;color:var(--ink);
  border:1.5px solid var(--ink);border-radius:16px;padding:14px;font-weight:900;font-size:14px;transition:transform .2s}
 .order:active{transform:scale(.97)}
@@ -829,20 +834,20 @@ body{font-family:"Almarai","Segoe UI",Tahoma,Arial,sans-serif}
 const IMG="assets/light/";
 const WA="https://wa.me/966503079545?text=";
 const P=[
- {n:"طقم قطعتين مخطط",p:420,s:"S – XXL",c:"بني · فحمي · عنابي · كحلي",cat:"أطقم",img:"set-brown.webp",url:"products/striped-two-piece-set/",dots:["#7a5230","#3a3a3a","#6e1423","#1c2b4a"],tag:"الأكثر طلباً"},
- {n:"طقم صوف ناعم",p:300,s:"S – 2XL",c:"موف · رمادي فاتح · أسود",cat:"أطقم",img:"wool-set-mauve.webp",url:"products/wool-set-soft/",dots:["#b08bb5","#cfcfcf","#111"]},
- {n:"بلوفر صوف ناعم بياقة بولو",p:150,s:"S – 2XL",c:"شمامي · عنابي · أبيض · أسود",cat:"بلوفرات",img:"wool-polo-soft-beige.webp",url:"products/wool-polo-soft/",dots:["#e3d3ae","#6e1423","#fff","#111"]},
- {n:"سويتر صوف قطعتين في واحد",p:200,s:"S – 2XL",c:"عنابي · أخضر تركوازي · أسود",cat:"بلوفرات",img:"cardigan-burgundy.webp",url:"products/wool-sweater-two-in-one/",dots:["#6e1423","#1f7a72","#111"]},
- {n:"جاكيت",p:330,s:"M – 2XL",c:"ليموني · رمادي",cat:"جاكيتات",img:"jacket-lime.webp",url:"products/zip-jacket/",dots:["#cfe08a","#9a9a9a"]},
- {n:"جاكيت منفخ ضد المطر",p:230,s:"M – 2XL",c:"سماوي",cat:"جاكيتات",img:"rain-sky.webp",url:"products/rain-puffer-jacket/",dots:["#a9c8e8"]},
- {n:"جاكيت منفخ",p:240,s:"M – 2XL",c:"بيج",cat:"جاكيتات",img:"puffer-beige.webp",url:"products/puffer-jacket/",dots:["#d9c6a5"]},
- {n:"جاكيت برشوت",p:330,s:"M – 2XL",c:"أبيض · أسود",cat:"جاكيتات",img:"parachute-white.webp",url:"products/parachute-jacket/",dots:["#fff","#111"]},
- {n:"جاكيت منفخ برشوت TRENDY",p:99,old:200,s:"M – 2XL",c:"زيتوني · أسود",cat:"جاكيتات",img:"trendy-olive.webp",url:"products/trendy-puffer-jacket/",dots:["#6b7043","#111"],tag:"عرض خاص",offer:1},
- {n:"بنطلون كلاسيك رسمي",p:180,s:"S – 2XL",c:"فحمي · بني · كحلي",cat:"بنطلونات",img:"pants-charcoal.webp",url:"products/classic-pants/",dots:["#3a3a3a","#7a5230","#1c2b4a"]},
- {n:"بنطلون واسع جنز ملون مغسول",p:160,s:"S – 2XL",c:"بيج · زيتي · فيراني",cat:"بنطلونات",img:"wide-jeans-beige.webp",url:"products/wide-colored-jeans/",dots:["#d9c6a5","#6b7043","#5a5a5a"]},
- {n:"بلوفر هودي جامبو",p:180,s:"3XL – 6XL",c:"مقاسك موجود عندنا أخيراً",cat:"جامبو",img:"jumbo-grey.webp",url:"products/jumbo-hoodie/",dots:["#9a9a9a","#111","#6e1423","#fff"],tag:"جامبو"},
- {n:"بلوفر صوف بياقة بولو وداخلية هاينك",p:200,s:"3XL – 5XL",c:"رصاصي · بيج · أبيض · أسود",cat:"جامبو",img:"wool-polo-grey.webp",url:"products/wool-polo-pullover-jumbo/",dots:["#9a9a9a","#d9c6a5","#fff","#111"],tag:"جامبو"},
- {n:"بنطلون أوفر سايز واسع مريح",p:160,s:"4XL – 8XL",c:"أسود · أزرق فاتح · رصاصي",cat:"جامبو",img:"wide-pants-black.webp",url:"products/oversize-wide-pants-jumbo/",dots:["#111","#a9c8e8","#9a9a9a"],tag:"جامبو"}
+ {n:"طقم قطعتين مخطط",p:420,s:"S – XXL",c:"بني · فحمي · عنابي · كحلي",cat:"أطقم",img:"set-brown.webp",url:"products/striped-two-piece-set/",dots:["#7a5230","#3a3a3a","#6e1423","#1c2b4a"],cols:[{name:"بني",img:"set-brown.webp"},{name:"فحمي",img:"set-charcoal.webp"},{name:"عنابي",img:"set-burgundy.webp"},{name:"كحلي",img:"set-navy.webp"}],tag:"الأكثر طلباً"},
+ {n:"طقم صوف ناعم",p:300,s:"S – 2XL",c:"موف · رمادي فاتح · أسود",cat:"أطقم",img:"wool-set-mauve.webp",url:"products/wool-set-soft/",dots:["#b08bb5","#cfcfcf","#111"],cols:[{name:"موف",img:"wool-set-mauve.webp"},{name:"رمادي فاتح",img:"wool-set-grey.webp"},{name:"أسود",img:"wool-set-black.webp"}]},
+ {n:"بلوفر صوف ناعم بياقة بولو",p:150,s:"S – 2XL",c:"شمامي · عنابي · أبيض · أسود",cat:"بلوفرات",img:"wool-polo-soft-beige.webp",url:"products/wool-polo-soft/",dots:["#e3d3ae","#6e1423","#fff","#111"],cols:[{name:"شمامي",img:"wool-polo-soft-beige.webp"},{name:"عنابي",img:"wool-polo-soft-burgundy.webp"},{name:"أبيض",img:"wool-polo-soft-white.webp"},{name:"أسود",img:"wool-polo-soft-black.webp"}]},
+ {n:"سويتر صوف قطعتين في واحد",p:200,s:"S – 2XL",c:"عنابي · أخضر تركوازي · أسود",cat:"بلوفرات",img:"cardigan-burgundy.webp",url:"products/wool-sweater-two-in-one/",dots:["#6e1423","#1f7a72","#111"],cols:[{name:"عنابي",img:"cardigan-burgundy.webp"},{name:"أخضر تركوازي",img:"cardigan-teal.webp"},{name:"أسود",img:"cardigan-black.webp"}]},
+ {n:"جاكيت",p:330,s:"M – 2XL",c:"ليموني · رمادي",cat:"جاكيتات",img:"jacket-lime.webp",url:"products/zip-jacket/",dots:["#cfe08a","#9a9a9a"],cols:[{name:"ليموني",img:"jacket-lime.webp"},{name:"رمادي",img:"jacket-grey.webp"}]},
+ {n:"جاكيت منفخ ضد المطر",p:230,s:"M – 2XL",c:"سماوي",cat:"جاكيتات",img:"rain-sky.webp",url:"products/rain-puffer-jacket/",dots:["#a9c8e8"],cols:[{name:"سماوي",img:"rain-sky.webp"}]},
+ {n:"جاكيت منفخ",p:240,s:"M – 2XL",c:"بيج",cat:"جاكيتات",img:"puffer-beige.webp",url:"products/puffer-jacket/",dots:["#d9c6a5"],cols:[{name:"بيج",img:"puffer-beige.webp"}]},
+ {n:"جاكيت برشوت",p:330,s:"M – 2XL",c:"أبيض · أسود",cat:"جاكيتات",img:"parachute-white.webp",url:"products/parachute-jacket/",dots:["#fff","#111"],cols:[{name:"أبيض",img:"parachute-white.webp"},{name:"أسود",img:"parachute-black.webp"}]},
+ {n:"جاكيت منفخ برشوت TRENDY",p:99,old:200,s:"M – 2XL",c:"زيتوني · أسود",cat:"جاكيتات",img:"trendy-olive.webp",url:"products/trendy-puffer-jacket/",dots:["#6b7043","#111"],cols:[{name:"زيتوني",img:"trendy-olive.webp"},{name:"أسود",img:"trendy-black.webp"}],tag:"عرض خاص",offer:1},
+ {n:"بنطلون كلاسيك رسمي",p:180,s:"S – 2XL",c:"فحمي · بني · كحلي",cat:"بنطلونات",img:"pants-charcoal.webp",url:"products/classic-pants/",dots:["#3a3a3a","#7a5230","#1c2b4a"],cols:[{name:"فحمي",img:"pants-charcoal.webp"},{name:"بني",img:"pants-brown.webp"},{name:"كحلي",img:"pants-navy.webp"}]},
+ {n:"بنطلون واسع جنز ملون مغسول",p:160,s:"S – 2XL",c:"بيج · زيتي · فيراني",cat:"بنطلونات",img:"wide-jeans-beige.webp",url:"products/wide-colored-jeans/",dots:["#d9c6a5","#6b7043","#5a5a5a"],cols:[{name:"بيج",img:"wide-jeans-beige.webp"},{name:"زيتي",img:"wide-jeans-olive.webp"},{name:"فيراني",img:"wide-jeans-grey.webp"}]},
+ {n:"بلوفر هودي جامبو",p:180,s:"3XL – 6XL",c:"مقاسك موجود عندنا أخيراً",cat:"جامبو",img:"jumbo-grey.webp",url:"products/jumbo-hoodie/",dots:["#9a9a9a","#111","#6e1423","#fff"],cols:[{name:"رمادي",img:"jumbo-grey.webp"},{name:"أسود",img:"jumbo-black.webp"},{name:"عنابي",img:"jumbo-burgundy.webp"},{name:"أبيض",img:"jumbo-white.webp"}],tag:"جامبو"},
+ {n:"بلوفر صوف بياقة بولو وداخلية هاينك",p:200,s:"3XL – 5XL",c:"رصاصي · بيج · أبيض · أسود",cat:"جامبو",img:"wool-polo-grey.webp",url:"products/wool-polo-pullover-jumbo/",dots:["#9a9a9a","#d9c6a5","#fff","#111"],cols:[{name:"رصاصي",img:"wool-polo-grey.webp"},{name:"بيج",img:"wool-polo-beige.webp"},{name:"أبيض",img:"wool-polo-white.webp"},{name:"أسود",img:"wool-polo-black.webp"}],tag:"جامبو"},
+ {n:"بنطلون أوفر سايز واسع مريح",p:160,s:"4XL – 8XL",c:"أسود · أزرق فاتح · رصاصي",cat:"جامبو",img:"wide-pants-black.webp",url:"products/oversize-wide-pants-jumbo/",dots:["#111","#a9c8e8","#9a9a9a"],cols:[{name:"أسود",img:"wide-pants-black.webp"},{name:"أزرق فاتح",img:"wide-pants-lightblue.webp"},{name:"رصاصي",img:"wide-pants-grey.webp"}],tag:"جامبو"}
 ];
 const grid=document.getElementById('grid'),count=document.getElementById('count'),empty=document.getElementById('empty');
 grid.innerHTML=P.map(x=>`
@@ -852,10 +857,10 @@ grid.innerHTML=P.map(x=>`
  <span class="price-chip">${x.old?`<s>${x.old}</s>`:''}${x.p} ⃁</span></div>
  <div class="body"><h3><a href="${x.url}">${x.n}</a></h3>
  <div class="meta">المقاسات: ${x.s}<br>${x.c} · قصّة أوفر سايز</div>
- <div class="dots">${x.dots.map(d=>`<span class="dot" style="background:${d}"></span>`).join('')}</div>
+ <div class="dots" role="group" aria-label="اختر اللون">${x.cols.map((col,i)=>`<button type="button" class="dot${i===0?' on':''}" style="background:${x.dots[i]}" data-img="${col.img}" data-color="${col.name}" aria-label="لون ${col.name}" aria-pressed="${i===0}" title="${col.name}"></button>`).join('')}<span class="color-name">${x.cols[0].name}</span></div>
  <div class="actions">
- <button class="add" type="button" data-name="${x.n}">＋ أضف للكيس</button>
- <a class="order" target="_blank" rel="noopener" href="${WA+encodeURIComponent('حياك الله، أبغى أطلب: '+x.n+' ('+x.p+' ريال). مقاسي: ')}">واتساب</a>
+ <button class="add" type="button" data-name="${x.n}" data-price="${x.p}" data-color="${x.cols[0].name}">＋ أضف للكيس</button>
+ <a class="order" target="_blank" rel="noopener" href="${WA+encodeURIComponent('حياك الله، أبغى أطلب: '+x.n+' — اللون: '+x.cols[0].name+' ('+x.p+' ريال). مقاسي: ')}">واتساب</a>
  </div>
  </div></article>`).join('');
 
@@ -888,6 +893,20 @@ document.querySelectorAll('.card').forEach(el=>io.observe(el));
 let bagN=0,toastT;
 const bag=document.getElementById('bag'),bagCount=document.getElementById('bagCount'),toast=document.getElementById('toast');
 grid.addEventListener('click',e=>{
+ const dot=e.target.closest('.dot');
+ if(dot){
+  const card=dot.closest('.card'),img=card.querySelector('.ph img');
+  card.querySelectorAll('.dot').forEach(d=>{d.classList.toggle('on',d===dot);d.setAttribute('aria-pressed',d===dot);});
+  img.style.opacity='0.25';
+  const pre=new Image();
+  pre.onload=()=>{img.src=IMG+dot.dataset.img;img.alt=card.querySelector('h3').textContent.trim()+' — '+dot.dataset.color;img.style.opacity='1';};
+  pre.onerror=()=>{img.style.opacity='1';};
+  pre.src=IMG+dot.dataset.img;
+  card.querySelector('.color-name').textContent=dot.dataset.color;
+  const add=card.querySelector('.add'); add.dataset.color=dot.dataset.color;
+  card.querySelector('.order').href=WA+encodeURIComponent('حياك الله، أبغى أطلب: '+add.dataset.name+' — اللون: '+dot.dataset.color+' ('+add.dataset.price+' ريال). مقاسي: ');
+  return;
+ }
  const btn=e.target.closest('.add'); if(!btn||btn.disabled)return;
  const card=btn.closest('.card'),img=card.querySelector('.ph img');
  const r=img.getBoundingClientRect(),b=bag.getBoundingClientRect();
@@ -905,7 +924,7 @@ grid.addEventListener('click',e=>{
   bag.classList.remove('shake'); void bag.offsetWidth; bag.classList.add('shake');
   if(navigator.vibrate)navigator.vibrate(35);
   btn.textContent='✓ انضافت للكيس'; btn.classList.add('added');
-  toast.textContent='🛍 '+btn.dataset.name+' صارت في كيسك ('+bagN+')';
+  toast.textContent='🛍 '+btn.dataset.name+' — '+btn.dataset.color+' صارت في كيسك ('+bagN+')';
   toast.classList.add('on'); clearTimeout(toastT);
   toastT=setTimeout(()=>toast.classList.remove('on'),2200);
   setTimeout(()=>{btn.disabled=false;btn.textContent='＋ أضف للكيس';btn.classList.remove('added');},1600);
