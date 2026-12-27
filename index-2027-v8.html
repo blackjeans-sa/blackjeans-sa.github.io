@@ -790,12 +790,12 @@ body{font-family:"Almarai","Segoe UI",Tahoma,Arial,sans-serif}
     <h2>لا يفوّتكم</h2>
     <div class="sub">أقوى العروض بجميع فروع الجنز الأسود بالرياض</div>
     <div class="cards">
-      <div class="ocard"><b>جاكيتات وبلوفرات</b><div class="was">كانت <s>200</s></div><div class="now">صارت 99 <span class="sar">⃁</span></div></div>
-      <div class="ocard"><b>بلوفرات</b><div class="was">كانت <s>140</s></div><div class="now">صارت 55 <span class="sar">⃁</span></div></div>
+      <div class="ocard"><b>جاكيتات وبلوفرات</b><div class="was">سابقاً <s>200</s></div><div class="now">حالياً 99 <span class="sar">⃁</span></div></div>
+      <div class="ocard"><b>بلوفرات</b><div class="was">سابقاً <s>140</s></div><div class="now">حالياً 55 <span class="sar">⃁</span></div></div>
     </div>
     <div class="hurry">لحّق مقاسك قبل نفاذ الكمية</div>
     <span class="branch-btn" role="link" tabindex="0" onclick="event.preventDefault();event.stopPropagation();location.hash='branches';document.getElementById('branches').scrollIntoView({behavior:'smooth'})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();document.getElementById('branches').scrollIntoView({behavior:'smooth'})}">شوف أقرب فرع</span>
-    <span class="watch">اضغط لمشاهدة العروض على تيك توك ▶</span>
+    <span class="watch">اضغط هنا لمشاهدة العروض 👆</span>
   </a>
 </div>
 
@@ -966,7 +966,7 @@ grid.addEventListener('click',e=>{
   bag.classList.remove('shake'); void bag.offsetWidth; bag.classList.add('shake');
   if(navigator.vibrate)navigator.vibrate(35);
   btn.textContent='✓ انضافت للكيس'; btn.classList.add('added');
-  toast.textContent='🛍 '+btn.dataset.name+' — '+btn.dataset.color+' صارت في كيسك ('+bagN+')';
+  toast.textContent='🛍 '+btn.dataset.name+' — '+btn.dataset.color+' حالياً في كيسك ('+bagN+')';
   toast.classList.add('on'); clearTimeout(toastT);
   toastT=setTimeout(()=>toast.classList.remove('on'),2200);
   setTimeout(()=>{btn.disabled=false;btn.textContent='＋ أضف للكيس';btn.classList.remove('added');},1600);
