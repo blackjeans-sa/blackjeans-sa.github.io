@@ -945,7 +945,33 @@ section[id],.tools{scroll-margin-top:150px}
 .fab{width:36px;height:36px;bottom:10px;inset-inline-end:10px;opacity:.96}
 .fab svg{width:18px;height:18px}
 .toast{bottom:58px;padding:8px 16px;font-size:13px;max-width:86vw}
-@media(max-width:640px){.bag-drawer{width:100vw;max-width:100vw}.tools{top:50px}.hero{padding-inline:12px}}
+@media(max-width:640px){.bag-drawer{width:100vw;max-width:100vw}.hero{padding-inline:12px}}
+
+/* v25 customer fixes: only compact header stays fixed; search/categories scroll away */
+html,body{overflow-anchor:none}
+.nav{inset:6px 8px auto;padding:4px 8px;gap:6px}
+.nav img{width:30px;height:30px}
+.nav .brand{font-size:14px;line-height:1.15}
+.nav .brand small{font-size:8.5px;letter-spacing:1.6px}
+.bag,.tgl{width:32px;height:32px;min-width:32px}
+.nav a.wa{padding:7px 12px}
+.offer-wrap{padding-top:60px}
+.tools{position:static!important;top:auto!important;z-index:auto;padding:8px 12px 2px;background:transparent;border-bottom:0}
+.search{padding:8px 13px}
+.chips{padding:8px 0 2px}
+/* reserve the clear-button row so filtering never pushes the grid / jumps viewport */
+.clear-filters{display:inline-block!important;visibility:hidden;margin-top:4px}
+.clear-filters.on{visibility:visible}
+section[id],.tools,#branches{scroll-margin-top:64px}
+.card{scroll-margin-top:64px}
+.grid{padding-top:4px}
+.fab{width:34px;height:34px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);inset-inline-end:10px;opacity:.96;transition:transform .35s ease,opacity .35s ease}
+.fab svg{width:17px;height:17px}
+.fab.fab-hide{transform:translateY(72px);opacity:0;pointer-events:none}
+.install-wrap{bottom:calc(env(safe-area-inset-bottom,0px) + 10px)}
+.toast{bottom:calc(env(safe-area-inset-bottom,0px) + 56px)}
+body{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}
+@media(max-width:640px){.tools{position:static!important;top:auto!important}}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KDYXHNTXK8"></script>
@@ -1150,12 +1176,28 @@ function apply(){
  count.textContent=vis+(LANG==='en'?" pieces":" قطعة"); empty.style.display=vis?'none':'block';
  const cf=document.getElementById('clearFilters');cf.textContent=T[LANG].clearFilters;cf.classList.toggle('on',!!(q.value.trim()||cat!=='الكل'));
 }
+/* v25: filtering must not jump the viewport — anchor on the search/tools block
+   (or first visible card) and restore its exact screen position after filtering */
+function preserveViewport(mut){
+ const toolsEl=document.querySelector('.tools');
+ const anchor=(toolsEl&&toolsEl.getBoundingClientRect().bottom>0&&toolsEl.getBoundingClientRect().top<innerHeight)
+   ?toolsEl:(document.querySelector('.card:not([style*="none"])')||document.getElementById('shop'));
+ const beforeTop=anchor?anchor.getBoundingClientRect().top:0;
+ const beforeY=scrollY;
+ mut();
+ if(anchor&&anchor.isConnected&&anchor.style.display!=='none'){
+  const d=anchor.getBoundingClientRect().top-beforeTop;
+  if(Math.abs(d)>0.5)scrollBy({top:d,behavior:'instant'});
+ }else if(scrollY!==beforeY){
+  scrollTo({top:beforeY,behavior:'instant'});
+ }
+}
 chips.addEventListener('click',e=>{
  const b=e.target.closest('.chip'); if(!b)return; cat=b.dataset.c;
- const y=scrollY; renderChips(); apply(); scrollTo({top:y,behavior:'instant'});
+ preserveViewport(()=>{renderChips();apply();});
 });
-q.addEventListener('input',()=>{const top=q.getBoundingClientRect().top;if(q.value.trim()&&cat!=='الكل'){cat='الكل';renderChips();}apply();const d=q.getBoundingClientRect().top-top;if(d)scrollBy({top:d,behavior:'instant'});});
-document.getElementById('clearFilters').addEventListener('click',()=>{const y=scrollY;q.value='';cat='الكل';renderChips();apply();scrollTo({top:y,behavior:'instant'});});
+q.addEventListener('input',()=>{preserveViewport(()=>{if(q.value.trim()&&cat!=='الكل'){cat='الكل';renderChips();}apply();});});
+document.getElementById('clearFilters').addEventListener('click',()=>{preserveViewport(()=>{q.value='';cat='الكل';renderChips();apply();});});
 apply();
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target);}}),{threshold:.08});
@@ -1362,6 +1404,26 @@ if(LANG==='en')applyLang();
 const els=[...document.querySelectorAll('[data-px]')];let tick=false;
 function upd(){const vh=innerHeight;els.forEach(el=>{const r=el.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;const p=(r.top+r.height/2-vh/2)/vh;el.style.transform='translateY('+(-p*parseFloat(el.dataset.px)*60).toFixed(1)+'px)';});tick=false;}
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});upd();})();
+
+/* v25: WhatsApp float gets out of the way while scrolling down through cards;
+   returns on scroll-up, after a short idle pause, or near page end */
+(function(){
+ const fab=document.querySelector('.fab');if(!fab)return;
+ let lastY=scrollY,idleT=null;
+ const show=()=>fab.classList.remove('fab-hide');
+ const hide=()=>fab.classList.add('fab-hide');
+ addEventListener('scroll',()=>{
+  const y=scrollY,dy=y-lastY;lastY=y;
+  const docH=document.documentElement.scrollHeight;const nearEnd=docH>innerHeight+480&&(innerHeight+y)>=(docH-240);
+  if(dy>6&&y>320&&!nearEnd)hide();
+  else if(dy<-6||nearEnd||y<=320)show();
+  clearTimeout(idleT);idleT=setTimeout(show,900);
+ },{passive:true});
+ q.addEventListener('focus',hide);
+ q.addEventListener('blur',()=>setTimeout(show,250));
+ fab.addEventListener('focus',show);
+})();
 </script>
+
 </body>
 </html>
