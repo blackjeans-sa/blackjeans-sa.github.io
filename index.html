@@ -869,6 +869,55 @@ body{transition:none!important}
 .offer .branch-btn{background:transparent!important;border:2px solid #fff!important;color:#fff!important}
 .offer .sar-icon{fill:#fff!important}
 </style>
+
+<style>
+/* v21 customer-test fixes */
+.nav{inset:8px 10px auto;padding:6px 10px;background:rgba(255,255,255,.97);backdrop-filter:none;-webkit-backdrop-filter:none}
+.nav img{width:36px;height:36px}
+.nav .brand{font-size:15px}.nav a.wa{padding:8px 13px}
+.bag,.tgl{width:38px;height:38px;min-width:38px}
+html[data-theme="dark"] .nav{background:rgba(10,10,10,.97)}
+html[data-theme="dark"] .nav img{background:#000!important;border:1.5px solid #fff}
+.offer-wrap{padding-top:78px}
+.offer-main{display:block;color:#fff!important}
+.offer .branch-btn{cursor:pointer}
+section[id],.tools{scroll-margin-top:132px}
+#branches{scroll-margin-top:84px}
+.tools{top:60px;background:var(--paper);padding-bottom:10px;border-bottom:1px solid var(--line)}
+.clear-filters{display:none;margin-top:8px;border:1px solid var(--line);background:var(--card,#fff);color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:900;font-size:13px}
+.clear-filters.on{display:inline-block}
+.size-sel{width:100%;margin-top:12px;border:1.5px solid var(--line);background:var(--card,#fff);color:var(--ink);border-radius:14px;padding:11px;font-family:inherit;font-weight:800;font-size:14px;text-align:center}
+.size-sel.err{border-color:#c8102e;box-shadow:0 0 0 3px rgba(200,16,46,.18)}
+html[data-theme="dark"] .size-sel{background:#141414}
+.fab{width:44px;height:44px;bottom:14px;inset-inline-end:14px}
+.fab svg{width:22px;height:22px}
+.install-wrap{bottom:14px;inset-inline-start:14px;max-width:calc(100vw - 76px);font-size:12px;padding:6px 6px 6px 12px}
+.toast{bottom:148px;max-width:92vw;white-space:normal;text-align:center}
+body{padding-bottom:76px}
+.bag-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:95;opacity:0;pointer-events:none;transition:.3s}
+.bag-overlay.on{opacity:1;pointer-events:auto}
+.bag-drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(400px,92vw);background:var(--paper);color:var(--ink);z-index:96;transform:translateX(-110%);transition:transform .35s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column;box-shadow:0 0 60px rgba(0,0,0,.3)}
+[dir="ltr"] .bag-drawer{transform:translateX(110%)}
+.bag-drawer.on{transform:none!important}
+.bag-head{display:flex;align-items:center;justify-content:space-between;padding:18px;border-bottom:1px solid var(--line)}
+.bag-head h2{font-size:22px;font-weight:900}
+.bag-close{border:0;background:var(--card,#fff);color:var(--ink);width:38px;height:38px;border-radius:50%;font-size:16px}
+.bag-items{flex:1;overflow:auto;padding:14px 18px;display:flex;flex-direction:column;gap:12px}
+.bag-empty{text-align:center;color:var(--mut);font-weight:800;padding:40px 0;line-height:2}
+.bag-item{display:flex;gap:12px;background:var(--card,#fff);border:1px solid var(--line);border-radius:18px;padding:10px;align-items:center}
+html[data-theme="dark"] .bag-item,html[data-theme="dark"] .bag-close{background:#141414}
+.bag-item img{width:58px;height:72px;object-fit:contain;border-radius:12px;background:#f3f3f3;flex:none}
+.bag-item .bi{flex:1;min-width:0}.bag-item b{display:block;font-size:14px;line-height:1.5}
+.bag-item span{color:var(--mut);font-size:12px;font-weight:700;line-height:1.7}
+.bag-item .bp{font-weight:900;color:var(--ink);font-size:14px}
+.qty{display:flex;align-items:center;gap:7px;margin-top:5px}
+.qty button{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-weight:900}
+.bag-remove{border:0;background:none;color:#c8102e;font-weight:900;font-size:12px;padding:4px}
+.bag-foot{padding:16px 18px 22px;border-top:1px solid var(--line)}
+.bag-total{display:flex;justify-content:space-between;font-size:18px;font-weight:900;margin-bottom:12px}
+.bag-checkout{display:block;text-align:center;background:#25d366;color:#fff;border-radius:16px;padding:15px;font-weight:900;font-size:16px}
+.bag-checkout.off{opacity:.45;pointer-events:none}
+</style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KDYXHNTXK8"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KDYXHNTXK8');</script>
@@ -887,17 +936,17 @@ body{transition:none!important}
 
 
 <div class="offer-wrap">
-  <a class="offer" href="https://vt.tiktok.com/ZStFjeDWN/" target="_blank" rel="noopener" aria-label="شاهد عروض الجنز الأسود على تيك توك">
+  <div class="offer"><a class="offer-main" href="https://vt.tiktok.com/ZStFjeDWN/" target="_blank" rel="noopener" aria-label="شاهد عروض الجنز الأسود على تيك توك">
     <h2 data-i18n="offerTitle">لا يفوّتكم</h2>
     <div class="sub" data-i18n="offerSub">أقوى العروض بجميع فروع الجنز الأسود بالرياض</div>
     <div class="cards">
       <div class="ocard"><b data-i18n="offerJackets">جاكيتات وبلوفرات</b><div class="was"><span data-i18n="was">سابقاً</span> <s>200</s><svg class="sar-icon" viewBox="0 0 1124.14 1256.39" role="img" aria-label="ريال سعودي" focusable="false"><path d="M699.62,1113.02h0c-20.06,44.48-33.32,92.75-38.4,143.37l424.51-90.24c20.06-44.47,33.31-92.75,38.4-143.37l-424.51,90.24Z"/><path d="M1085.73,895.8c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.33v-135.2l292.27-62.11c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.27V66.13c-50.67,28.45-95.67,66.32-132.25,110.99v403.35l-132.25,28.11V0c-50.67,28.44-95.67,66.32-132.25,110.99v525.69l-295.91,62.88c-20.06,44.47-33.33,92.75-38.42,143.37l334.33-71.05v170.26l-358.3,76.14c-20.06,44.47-33.32,92.75-38.4,143.37l375.04-79.7c30.53-6.35,56.77-24.4,73.83-49.24l68.78-101.97v-.02c7.14-10.55,11.3-23.27,11.3-36.97v-149.98l132.25-28.11v270.4l424.53-90.28Z"/></svg></div><div class="now"><span data-i18n="now">حالياً</span> 99<svg class="sar-icon" viewBox="0 0 1124.14 1256.39" role="img" aria-label="ريال سعودي" focusable="false"><path d="M699.62,1113.02h0c-20.06,44.48-33.32,92.75-38.4,143.37l424.51-90.24c20.06-44.47,33.31-92.75,38.4-143.37l-424.51,90.24Z"/><path d="M1085.73,895.8c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.33v-135.2l292.27-62.11c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.27V66.13c-50.67,28.45-95.67,66.32-132.25,110.99v403.35l-132.25,28.11V0c-50.67,28.44-95.67,66.32-132.25,110.99v525.69l-295.91,62.88c-20.06,44.47-33.33,92.75-38.42,143.37l334.33-71.05v170.26l-358.3,76.14c-20.06,44.47-33.32,92.75-38.4,143.37l375.04-79.7c30.53-6.35,56.77-24.4,73.83-49.24l68.78-101.97v-.02c7.14-10.55,11.3-23.27,11.3-36.97v-149.98l132.25-28.11v270.4l424.53-90.28Z"/></svg></div></div>
       <div class="ocard"><b data-i18n="offerPullovers">بلوفرات</b><div class="was"><span data-i18n="was">سابقاً</span> <s>140</s><svg class="sar-icon" viewBox="0 0 1124.14 1256.39" role="img" aria-label="ريال سعودي" focusable="false"><path d="M699.62,1113.02h0c-20.06,44.48-33.32,92.75-38.4,143.37l424.51-90.24c20.06-44.47,33.31-92.75,38.4-143.37l-424.51,90.24Z"/><path d="M1085.73,895.8c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.33v-135.2l292.27-62.11c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.27V66.13c-50.67,28.45-95.67,66.32-132.25,110.99v403.35l-132.25,28.11V0c-50.67,28.44-95.67,66.32-132.25,110.99v525.69l-295.91,62.88c-20.06,44.47-33.33,92.75-38.42,143.37l334.33-71.05v170.26l-358.3,76.14c-20.06,44.47-33.32,92.75-38.4,143.37l375.04-79.7c30.53-6.35,56.77-24.4,73.83-49.24l68.78-101.97v-.02c7.14-10.55,11.3-23.27,11.3-36.97v-149.98l132.25-28.11v270.4l424.53-90.28Z"/></svg></div><div class="now"><span data-i18n="now">حالياً</span> 55<svg class="sar-icon" viewBox="0 0 1124.14 1256.39" role="img" aria-label="ريال سعودي" focusable="false"><path d="M699.62,1113.02h0c-20.06,44.48-33.32,92.75-38.4,143.37l424.51-90.24c20.06-44.47,33.31-92.75,38.4-143.37l-424.51,90.24Z"/><path d="M1085.73,895.8c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.33v-135.2l292.27-62.11c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.27V66.13c-50.67,28.45-95.67,66.32-132.25,110.99v403.35l-132.25,28.11V0c-50.67,28.44-95.67,66.32-132.25,110.99v525.69l-295.91,62.88c-20.06,44.47-33.33,92.75-38.42,143.37l334.33-71.05v170.26l-358.3,76.14c-20.06,44.47-33.32,92.75-38.4,143.37l375.04-79.7c30.53-6.35,56.77-24.4,73.83-49.24l68.78-101.97v-.02c7.14-10.55,11.3-23.27,11.3-36.97v-149.98l132.25-28.11v270.4l424.53-90.28Z"/></svg></div></div>
     </div>
-    <div class="hurry" data-i18n="offerHurry">لحّق مقاسك قبل نفاذ الكمية</div>
-    <span class="branch-btn" role="link" tabindex="0" onclick="event.preventDefault();event.stopPropagation();location.hash='branches';document.getElementById('branches').scrollIntoView({behavior:'smooth'})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();document.getElementById('branches').scrollIntoView({behavior:'smooth'})}" data-i18n="nearestBranch">شوف أقرب فرع</span>
-    <span class="watch" data-i18n="tapOffers">اضغط هنا لمشاهدة العروض 👆</span>
-  </a>
+    <div class="hurry" data-i18n="offerHurry">لحّق مقاسك قبل نفاذ الكمية</div></a>
+    <a class="branch-btn" href="#branches" data-i18n="nearestBranch">شوف أقرب فرع</a>
+    <a class="watch" href="https://vt.tiktok.com/ZStFjeDWN/" target="_blank" rel="noopener" data-i18n="tapOffers">اضغط هنا لمشاهدة العروض 👆</a>
+  </div>
 </div>
 
 <div class="hero">
@@ -917,7 +966,7 @@ body{transition:none!important}
 
 <div class="tools">
   <div class="search">⌕<input id="q" type="search" placeholder="ابحث: طقم، جامبو، جاكيت، بنطلون…" aria-label="بحث"></div>
-  <div class="chips" id="chips"></div>
+  <div class="chips" id="chips"></div><button type="button" class="clear-filters" id="clearFilters"></button>
 </div>
 
 <section id="shop">
@@ -958,7 +1007,8 @@ body{transition:none!important}
 <label><span data-i18n="fCityL">المدينة</span><input id="fCity" autocomplete="address-level2"></label>
 <label><span data-i18n="fDistrictL">الحي</span><input id="fDistrict"></label>
 <label><span data-i18n="fProductL">المنتج</span><select id="fProduct"></select></label>
-<label><span data-i18n="fSizeL">المقاس</span><input id="fSize" placeholder="مثال: M"></label>
+<label><span data-i18n="fColorL">اللون</span><select id="fColor"></select></label>
+<label><span data-i18n="fSizeL">المقاس</span><select id="fSize"></select></label>
 <label><span data-i18n="fPayL">طريقة الدفع</span><select id="fPay"><option value="واتساب" data-i18n="payWa">واتساب / عند الاستلام</option><option value="تابي" data-i18n="payTabby">تابي — خصم 10%</option><option value="تمارا" data-i18n="payTamara">تمارا — خصم 10%</option></select></label>
 </div>
 <button class="submit" type="submit" data-i18n="submitOrder">احفظ الطلب وافتح واتساب</button>
@@ -978,7 +1028,15 @@ body{transition:none!important}
 </footer>
 <div class="install-wrap" id="installWrap" hidden><span data-i18n="installApp">ثبّت تطبيق الجنز الأسود</span><button id="installBtn" type="button" data-i18n="install">تثبيت</button><button class="x" id="installClose" type="button" aria-label="إغلاق">✕</button></div>
 
-<div class="toast" id="toast"></div>
+
+<div class="bag-overlay" id="bagOverlay"></div>
+<aside class="bag-drawer" id="bagDrawer" aria-hidden="true" aria-label="كيس التسوق">
+ <div class="bag-head"><h2 id="bagTitle">كيس التسوق</h2><button class="bag-close" id="bagClose" type="button" aria-label="إغلاق">✕</button></div>
+ <div class="bag-items" id="bagItems"></div>
+ <div class="bag-foot"><div class="bag-total"><span id="bagTotalL">الإجمالي</span><span id="bagTotal">0</span></div>
+ <a class="bag-checkout off" id="bagCheckout" target="_blank" rel="noopener" href="https://wa.me/966503079545">إتمام الطلب واتساب</a></div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <a class="fab" href="https://wa.me/966503079545" target="_blank" rel="noopener" aria-label="واتساب 0503079545" title="واتساب"><svg viewBox="0 0 32 32" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.5.8 4.9 2.2 7L4.6 28l6.3-1.6c1.6.9 3.3 1.3 5.1 1.3 6.6 0 12-5.3 12-11.9C28 8.3 22.6 3 16 3zm5.9 16.7c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4-4.9-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg></a>
 
@@ -1013,10 +1071,15 @@ const T={
  ar:{brand:"الجنز الأسود",waOrder:"اطلب واتساب",offerTitle:"لا يفوّتكم",offerSub:"أقوى العروض بجميع فروع الجنز الأسود بالرياض",offerJackets:"جاكيتات وبلوفرات",offerPullovers:"بلوفرات",was:"سابقاً",now:"حالياً",offerHurry:"لحّق مقاسك قبل نفاذ الكمية",nearestBranch:"شوف أقرب فرع",tapOffers:"اضغط هنا لمشاهدة العروض 👆",kicker:"NEW COLLECTION",heroTitle:'وصل الجديد',heroSub:'شوف القطع قبل تخلص مقاساتها',heroText:"أطقم وبلوفرات وجاكيتات، ومقاسات جامبو حتى 8XL. اختر قطعتك واطلب واتساب، أو مرّ أقرب فرع من فروعنا الأربعة بالرياض.",seePieces:"شوف القطع ↓",collection:"المجموعة",empty:"ما لقينا قطعة بهذا الاسم، جرّب كلمة ثانية.",calcTitle:"احسب مقاسك",calcText:"قطعنا الحالية قصّتها أوفر سايز أوسع بمقاس، فغالباً تختار مقاس أصغر بدرجة من مقاسك المعتاد. النتيجة إرشادية، وتأكد منا بالواتساب قبل الطلب.",height:"الطول (سم)",weight:"الوزن (كجم)",calcBtn:"احسب",branchesTitle:"فروعنا بالرياض",fourBranches:"٤ فروع",br1:"الروضة ١",br2:"الروضة ٢",br3:"إشبيليا",br4:"العارض",br1d:"بجانب صيدلية الدواء، مخرج ١١، شارع عبدالرحمن الغافقي",br2d:"بجانب العربية للعود",br3d:"طريق الإمام عبدالله بن سعود بن عبدالعزيز الفرعي",br4d:"شارع ريحانة بنت زيد",mapLink:"الموقع على الخريطة ←",orderNow:"اطلب الآن",orderText:"عبّ بياناتك ويُحفظ طلبك عندنا ويُفتح واتساب للتأكيد على 0503079545. خصم 10% عند التقسيط عبر تابي أو تمارا (لا يشمل عرض TRENDY بـ99). الشحن خارج الرياض بأرامكس 2–3 أيام، وداخل الرياض من أقرب فرع.",fNameL:"الاسم",fPhoneL:"الجوال",fCityL:"المدينة",fDistrictL:"الحي",fProductL:"المنتج",fSizeL:"المقاس",fPayL:"طريقة الدفع",payWa:"واتساب / عند الاستلام",payTabby:"تابي — خصم 10%",payTamara:"تمارا — خصم 10%",submitOrder:"احفظ الطلب وافتح واتساب",footerText:"علامة سعودية بمعايير عالمية · للاستفسار والطلب: 0503079545<br>الشحن خارج الرياض بأرامكس خلال ٢–٣ أيام، وداخل الرياض من أقرب فرع.",g1:"دليل المقاسات الجامبو",g2:"دليل الأوفر سايز",g3:"ملابس رجالية بالرياض",g4:"كولكشن الشتاء",installApp:"ثبّت تطبيق الجنز الأسود",install:"تثبيت",closingTitle:"مقاسك موجود عندنا",closingText:"اكتب مقاسك بالواتساب ونساعدك تختار القطعة واللون والمقاس المضبوط.",closingBtn:"اكتب مقاسك",heroCap1:"الأكثر طلباً",heroCap2:"طقم قطعتين مخطط",heroCap3:"S – XXL"},
  en:{brand:"BLACK JEANS",waOrder:"Order on WhatsApp",offerTitle:"Don't Miss Out",offerSub:"The strongest offers at all BLACK JEANS branches in Riyadh",offerJackets:"Jackets & Pullovers",offerPullovers:"Pullovers",was:"Was",now:"Now",offerHurry:"Grab your size before it runs out",nearestBranch:"Find Nearest Branch",tapOffers:"Tap here to watch the offers 👆",kicker:"NEW COLLECTION",heroTitle:'New Collection',heroSub:'See the pieces before sizes run out',heroText:"Sets, pullovers and jackets, plus jumbo sizes up to 8XL. Pick your piece and order on WhatsApp, or visit the nearest of our four Riyadh branches.",seePieces:"See the Pieces ↓",collection:"The Collection",empty:"No piece found with that name, try another word.",calcTitle:"Find Your Size",calcText:"Our current pieces are oversize — one size wider — so you will usually pick one size smaller than your usual. The result is indicative; confirm with us on WhatsApp before ordering.",height:"Height (cm)",weight:"Weight (kg)",calcBtn:"Calculate",branchesTitle:"Our Riyadh Branches",fourBranches:"4 branches",br1:"Al Rawdah 1",br2:"Al Rawdah 2",br3:"Ishbiliyah",br4:"Al Arid",br1d:"Next to Al Dawaa Pharmacy, Exit 11, Abdulrahman Al Ghafqi Street",br2d:"Next to Arabian Oud",br3d:"Imam Abdullah bin Saud bin Abdulaziz Branch Road",br4d:"Rihana bint Zaid Street",mapLink:"Location on Map →",orderNow:"Order Now",orderText:"Fill in your details; your order is saved with us and WhatsApp opens to confirm on 0503079545. 10% off with Tabby or Tamara installments (excludes the TRENDY 99 offer). Shipping outside Riyadh via Aramex in 2–3 days; inside Riyadh from the nearest branch.",fNameL:"Name",fPhoneL:"Mobile",fCityL:"City",fDistrictL:"District",fProductL:"Product",fSizeL:"Size",fPayL:"Payment Method",payWa:"WhatsApp / Cash on Delivery",payTabby:"Tabby — 10% off",payTamara:"Tamara — 10% off",submitOrder:"Save Order & Open WhatsApp",footerText:"A Saudi brand with global standards · Enquiries & orders: 0503079545<br>Shipping outside Riyadh via Aramex in 2–3 days; inside Riyadh from the nearest branch.",g1:"Jumbo Size Guide",g2:"Oversize Guide",g3:"Men's Clothing in Riyadh",g4:"Winter Collection",installApp:"Install the BLACK JEANS app",install:"Install",closingTitle:"Your size is here",closingText:"Write your size on WhatsApp and we will help you pick the right piece, color and size.",closingBtn:"Write Your Size",heroCap1:"Best Seller",heroCap2:"Striped Two-Piece Set",heroCap3:"S – XXL"}
 };
+Object.assign(T.ar,{fColorL:'اللون',clearFilters:'✕ مسح البحث والفلاتر',chooseSize:'اختر المقاس',bagTitle:'كيس التسوق',bagTotal:'الإجمالي',bagCheckout:'إتمام الطلب واتساب',bagEmpty:'كيسك فاضي، أضف قطعة تعجبك',remove:'حذف',sizeFirst:'اختر المقاس أولاً'});
+Object.assign(T.en,{fColorL:'Color',clearFilters:'✕ Clear search & filters',chooseSize:'Choose size',bagTitle:'Shopping Bag',bagTotal:'Total',bagCheckout:'Checkout on WhatsApp',bagEmpty:'Your bag is empty, add a piece you like',remove:'Remove',sizeFirst:'Choose a size first'});
 const nm=x=>LANG==='en'?(EN_NAME[x.n]||x.n):x.n;
 const colName=c=>LANG==='en'?(EN_COLOR[c]||c):c;
 const catName=c=>LANG==='en'?(EN_CAT[c]||c):c;
 const selColor=P.map(()=>0);
+const SIZE_ORDER=['S','M','L','XL','2XL','3XL','4XL','5XL','6XL','7XL','8XL'];
+function sizesOf(x){const[a,b]=x.s.split('–').map(v=>v.trim());const norm=v=>v==='XXL'?'2XL':v;let i=SIZE_ORDER.indexOf(norm(a)),j=SIZE_ORDER.indexOf(norm(b));if(i<0||j<0)return[a];return SIZE_ORDER.slice(i,j+1).map(v=>v==='2XL'&&b==='XXL'?'XXL':v);}
+const selSize=P.map(()=> '');
 
 const grid=document.getElementById('grid'),count=document.getElementById('count'),empty=document.getElementById('empty');
 const SAR=`<svg class="sar-icon" viewBox="0 0 1124.14 1256.39" role="img" aria-label="ريال سعودي" focusable="false"><path d="M699.62,1113.02h0c-20.06,44.48-33.32,92.75-38.4,143.37l424.51-90.24c20.06-44.47,33.31-92.75,38.4-143.37l-424.51,90.24Z"/><path d="M1085.73,895.8c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.33v-135.2l292.27-62.11c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.27V66.13c-50.67,28.45-95.67,66.32-132.25,110.99v403.35l-132.25,28.11V0c-50.67,28.44-95.67,66.32-132.25,110.99v525.69l-295.91,62.88c-20.06,44.47-33.33,92.75-38.42,143.37l334.33-71.05v170.26l-358.3,76.14c-20.06,44.47-33.32,92.75-38.4,143.37l375.04-79.7c30.53-6.35,56.77-24.4,73.83-49.24l68.78-101.97v-.02c7.14-10.55,11.3-23.27,11.3-36.97v-149.98l132.25-28.11v270.4l424.53-90.28Z"/></svg>`;
@@ -1028,8 +1091,9 @@ function renderCards(){grid.innerHTML=P.map((x,pi)=>`
  <div class="body"><h3><a href="${x.url}">${nm(x)}</a></h3>
  <div class="meta">${LANG==='en'?'Sizes':'المقاسات'}: ${x.s}<br>${x.cols.map(c=>colName(c.name)).join(' · ')} · ${LANG==='en'?'Oversize fit':'قصّة أوفر سايز'}</div>
  <div class="dots" role="group" aria-label="${LANG==='en'?'Choose color':'اختر اللون'}">${x.cols.map((col,i)=>`<button type="button" class="dot${i===selColor[pi]?' on':''}" style="background:${x.dots[i]}" data-img="${col.img}" data-color="${col.name}" data-i="${i}" aria-label="${LANG==='en'?'Color':'لون'} ${colName(col.name)}" aria-pressed="${i===selColor[pi]}" title="${colName(col.name)}"></button>`).join('')}<span class="color-name">${colName(x.cols[selColor[pi]].name)}</span></div>
+ <select class="size-sel" data-pi="${pi}" aria-label="${LANG==='en'?'Choose size':'اختر المقاس'}"><option value="">${LANG==='en'?'Choose size':'اختر المقاس'}</option>${sizesOf(x).map(z=>`<option value="${z}"${selSize[pi]===z?' selected':''}>${z}</option>`).join('')}</select>
  <div class="actions">
- <button class="add" type="button" data-name="${x.n}" data-price="${x.p}" data-color="${x.cols[selColor[pi]].name}">${LANG==='en'?'＋ Add to Bag':'＋ أضف للكيس'}</button>
+ <button class="add" type="button" data-pi="${pi}" data-name="${x.n}" data-price="${x.p}" data-color="${x.cols[selColor[pi]].name}">${LANG==='en'?'＋ Add to Bag':'＋ أضف للكيس'}</button>
  <a class="order" target="_blank" rel="noopener" href="${WA+encodeURIComponent('حياك الله، أبغى أطلب: '+x.n+' — اللون: '+x.cols[selColor[pi]].name+' ('+x.p+' ريال). مقاسي: ')}">WhatsApp</a>
  </div>
  </div></article>`).join('');
@@ -1054,18 +1118,38 @@ function apply(){
   el.style.display=ok?'':'none'; if(ok){vis++;el.classList.add('show');}
  });
  count.textContent=vis+(LANG==='en'?" pieces":" قطعة"); empty.style.display=vis?'none':'block';
+ const cf=document.getElementById('clearFilters');cf.textContent=T[LANG].clearFilters;cf.classList.toggle('on',!!(q.value.trim()||cat!=='الكل'));
 }
 chips.addEventListener('click',e=>{
  const b=e.target.closest('.chip'); if(!b)return; cat=b.dataset.c;
  renderChips(); apply();
 });
-q.addEventListener('input',apply); apply();
+q.addEventListener('input',()=>{if(q.value.trim()&&cat!=='الكل'){cat='الكل';renderChips();}apply();});
+document.getElementById('clearFilters').addEventListener('click',()=>{q.value='';cat='الكل';renderChips();apply();q.focus();});
+apply();
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target);}}),{threshold:.08});
 document.querySelectorAll('.card').forEach(el=>io.observe(el));
 
 /* أيقونة تفاعلية: القطعة تطير للكيس */
-let bagN=0,toastT;
+let toastT;
+let bagItems=[];try{bagItems=JSON.parse(localStorage.getItem('bj-bag-v1')||'[]');if(!Array.isArray(bagItems))bagItems=[];}catch(e){bagItems=[];}
+bagItems=bagItems.filter(i=>i&&P[i.pi]&&i.size&&i.qty>0);
+const bagN=()=>bagItems.reduce((a,i)=>a+i.qty,0);
+function saveBag(){try{localStorage.setItem('bj-bag-v1',JSON.stringify(bagItems));}catch(e){}}
+function renderBag(){
+ const n=bagN(),total=bagItems.reduce((a,i)=>a+i.price*i.qty,0);
+ bagCount.textContent=n;bagCount.classList.toggle('on',n>0);
+ document.getElementById('bagTitle').textContent=T[LANG].bagTitle+(n?' ('+n+')':'');
+ document.getElementById('bagTotalL').textContent=T[LANG].bagTotal;
+ document.getElementById('bagTotal').innerHTML=total+SAR;
+ const box=document.getElementById('bagItems');
+ box.innerHTML=bagItems.length?bagItems.map((i,idx)=>`<div class="bag-item"><img src="${IMG+i.img}" alt=""><div class="bi"><b>${LANG==='en'?(EN_NAME[i.name]||i.name):i.name}</b><span>${colName(i.color)} · ${LANG==='en'?'Size':'مقاس'} ${i.size}</span><div class="qty"><button type="button" data-q="-1" data-idx="${idx}" aria-label="-">−</button><b>${i.qty}</b><button type="button" data-q="1" data-idx="${idx}" aria-label="+">+</button><button type="button" class="bag-remove" data-remove="${idx}">${T[LANG].remove}</button></div></div><span class="bp">${i.price*i.qty}</span></div>`).join(''):`<div class="bag-empty">🛍<br>${T[LANG].bagEmpty}</div>`;
+ const co=document.getElementById('bagCheckout');co.textContent=T[LANG].bagCheckout;co.classList.toggle('off',!bagItems.length);
+ if(bagItems.length){const lines=['السلام عليكم، أبغى أطلب من متجر الجنز الأسود:','',...bagItems.map(i=>`• ${i.name} — اللون: ${i.color} — مقاس: ${i.size} — العدد: ${i.qty} — ${i.price*i.qty} ريال`),'','الإجمالي: '+total+' ريال'];co.href=WA+encodeURIComponent(lines.join('\n'));}
+}
+function openBag(o){document.getElementById('bagDrawer').classList.toggle('on',o);document.getElementById('bagOverlay').classList.toggle('on',o);document.getElementById('bagDrawer').setAttribute('aria-hidden',String(!o));if(o)renderBag();}
+function showToast(msg,ms){toast.textContent=msg;toast.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>toast.classList.remove('on'),ms||2200);}
 const bag=document.getElementById('bag'),bagCount=document.getElementById('bagCount'),toast=document.getElementById('toast');
 grid.addEventListener('click',e=>{
  const dot=e.target.closest('.dot');
@@ -1079,11 +1163,14 @@ grid.addEventListener('click',e=>{
   pre.src=IMG+dot.dataset.img;
   selColor[+card.dataset.pi]=+dot.dataset.i; card.querySelector('.color-name').textContent=colName(dot.dataset.color);
   const add=card.querySelector('.add'); add.dataset.color=dot.dataset.color;
-  card.querySelector('.order').href=WA+encodeURIComponent('حياك الله، أبغى أطلب: '+add.dataset.name+' — اللون: '+dot.dataset.color+' ('+add.dataset.price+' ريال). مقاسي: ');
+  syncCardOrder(card); syncOrderForm(+card.dataset.pi);
   return;
  }
  const btn=e.target.closest('.add'); if(!btn||btn.disabled)return;
  const card=btn.closest('.card'),img=card.querySelector('.ph img');
+ const pi=+card.dataset.pi,sizeSel=card.querySelector('.size-sel');
+ if(!sizeSel.value){sizeSel.classList.add('err');sizeSel.focus();showToast('⚠️ '+T[LANG].sizeFirst);return;}
+ sizeSel.classList.remove('err');selSize[pi]=sizeSel.value;syncOrderForm(pi);
  const r=img.getBoundingClientRect(),b=bag.getBoundingClientRect();
  const fly=document.createElement('img');
  fly.src=img.src; fly.className='fly'; fly.alt='';
@@ -1095,21 +1182,38 @@ grid.addEventListener('click',e=>{
    width:'34px',height:'44px',borderRadius:'50%',opacity:'.25',transform:'rotate(-14deg) scale(.6)'});
  }));
  setTimeout(()=>{
-  fly.remove(); bagN++; bagCount.textContent=bagN; bagCount.classList.add('on');
+  fly.remove();
+  const ex=bagItems.find(i=>i.pi===pi&&i.color===btn.dataset.color&&i.size===selSize[pi]);
+  if(ex)ex.qty++;else bagItems.push({pi,name:btn.dataset.name,color:btn.dataset.color,size:selSize[pi],price:+btn.dataset.price,img:P[pi].cols[selColor[pi]].img,qty:1});
+  saveBag();renderBag();
   bag.classList.remove('shake'); void bag.offsetWidth; bag.classList.add('shake');
   if(navigator.vibrate)navigator.vibrate(35);
   btn.textContent=LANG==='en'?'✓ Added to Bag':'✓ انضافت للكيس'; btn.classList.add('added');
-  toast.textContent='🛍 '+(LANG==='en'?(EN_NAME[btn.dataset.name]||btn.dataset.name):btn.dataset.name)+' — '+colName(btn.dataset.color)+(LANG==='en'?' is in your bag (':' صارت في كيسك (')+bagN+')';
-  toast.classList.add('on'); clearTimeout(toastT);
-  toastT=setTimeout(()=>toast.classList.remove('on'),2200);
+  showToast('🛍 '+(LANG==='en'?(EN_NAME[btn.dataset.name]||btn.dataset.name):btn.dataset.name)+' — '+colName(btn.dataset.color)+' · '+selSize[pi]+(LANG==='en'?' is in your bag (':' صارت في كيسك (')+bagN()+')');
   setTimeout(()=>{btn.disabled=false;btn.textContent=LANG==='en'?'＋ Add to Bag':'＋ أضف للكيس';btn.classList.remove('added');},1600);
  },880);
 });
-bag.addEventListener('click',()=>{
- toast.textContent=bagN?(LANG==='en'?('🛍 '+bagN+' piece(s) in your bag — complete your order on WhatsApp 0503079545'):('🛍 في كيسك '+bagN+' قطعة — أكمل طلبك بالواتساب 0503079545')):(LANG==='en'?'🛍 Your bag is empty, add a piece you like':'🛍 كيسك فاضي، أضف قطعة تعجبك');
- toast.classList.add('on'); clearTimeout(toastT);
- toastT=setTimeout(()=>toast.classList.remove('on'),2400);
+bag.addEventListener('click',()=>openBag(true));
+document.getElementById('bagClose').addEventListener('click',()=>openBag(false));
+document.getElementById('bagOverlay').addEventListener('click',()=>openBag(false));
+addEventListener('keydown',e=>{if(e.key==='Escape')openBag(false);});
+document.getElementById('bagItems').addEventListener('click',e=>{
+ const r=e.target.closest('[data-remove]'),qb=e.target.closest('[data-q]');
+ if(r){bagItems.splice(+r.dataset.remove,1);}
+ else if(qb){const i=bagItems[+qb.dataset.idx];i.qty+=+qb.dataset.q;if(i.qty<1)bagItems.splice(+qb.dataset.idx,1);}
+ else return;
+ saveBag();renderBag();
 });
+grid.addEventListener('change',e=>{
+ const ss=e.target.closest('.size-sel');if(!ss)return;
+ const card=ss.closest('.card'),pi=+card.dataset.pi;selSize[pi]=ss.value;ss.classList.remove('err');
+ syncCardOrder(card);syncOrderForm(pi);
+});
+function syncCardOrder(card){
+ const pi=+card.dataset.pi,x=P[pi],add=card.querySelector('.add');
+ card.querySelector('.order').href=WA+encodeURIComponent('حياك الله، أبغى أطلب: '+x.n+' — اللون: '+x.cols[selColor[pi]].name+' ('+x.p+' ريال). مقاسي: '+(selSize[pi]||''));
+}
+renderBag();
 
 document.getElementById('calcBtn').addEventListener('click',()=>{
  const h=+document.getElementById('h').value,w=+document.getElementById('w').value,out=document.getElementById('calcOut');
@@ -1125,20 +1229,31 @@ document.getElementById('calcBtn').addEventListener('click',()=>{
 });
 
 /* حفظ الطلبات + PWA */
-const sel=document.getElementById('fProduct');
-function renderSel(){const v=sel.value;sel.innerHTML=P.map(x=>`<option value="${x.n}" data-p="${x.p}">${nm(x)} — ${x.p} ر.س</option>`).join('');if(v)sel.value=v;}
+const sel=document.getElementById('fProduct'),fColor=document.getElementById('fColor'),fSize=document.getElementById('fSize');
+let orderPi=0;
+function renderOrderOpts(){
+ const x=P[orderPi];
+ fColor.innerHTML=x.cols.map((c,i)=>`<option value="${c.name}"${i===selColor[orderPi]?' selected':''}>${colName(c.name)}</option>`).join('');
+ fSize.innerHTML=`<option value="">${T[LANG].chooseSize}</option>`+sizesOf(x).map(z=>`<option value="${z}"${selSize[orderPi]===z?' selected':''}>${z}</option>`).join('');
+}
+function renderSel(){sel.innerHTML=P.map((x,i)=>`<option value="${x.n}" data-p="${x.p}" data-pi="${i}">${nm(x)} — ${x.p} ر.س</option>`).join('');sel.selectedIndex=orderPi;renderOrderOpts();}
+function syncOrderForm(pi){orderPi=pi;sel.selectedIndex=pi;renderOrderOpts();}
+sel.addEventListener('change',()=>{orderPi=+sel.selectedOptions[0].dataset.pi;renderOrderOpts();});
+fColor.addEventListener('change',()=>{selColor[orderPi]=fColor.selectedIndex;renderCards();apply();});
+fSize.addEventListener('change',()=>{selSize[orderPi]=fSize.value;const card=document.querySelector(`.card[data-pi="${orderPi}"]`);if(card){card.querySelector('.size-sel').value=fSize.value;syncCardOrder(card);}});
 renderSel();
 document.getElementById('orderForm').addEventListener('submit',e=>{
  e.preventDefault();
  const name=fName.value.trim(),phone=fPhone.value.trim(),city=fCity.value.trim(),district=fDistrict.value.trim();
  if(!name||phone.replace(/\D/g,'').length<9){formMsg.textContent=LANG==='en'?'Please enter your name and a valid mobile number.':'فضلاً أدخل الاسم ورقم جوال صحيح.';return;}
  formMsg.textContent='';
- const prod=sel.value,price=+sel.selectedOptions[0].dataset.p,size=fSize.value.trim(),pay=fPay.value;
+ const prod=sel.value,price=+sel.selectedOptions[0].dataset.p,size=fSize.value,color=fColor.value,pay=fPay.value;
+ if(!size){formMsg.textContent='⚠️ '+T[LANG].sizeFirst;fSize.focus();return;}
  const trendy=prod.includes('TRENDY'), disc=(pay!=='واتساب'&&!trendy)?Math.round(price*.9):price;
- const interest=prod+' — القصّة: أوفر سايز — المقاس: '+(size||'غير محدد')+' — السعر: '+price+' ريال — الدفع: '+pay+(disc<price?' (خصم 10% — الإجمالي بعد الخصم: '+disc+' ريال)':'');
+ const interest=prod+' — اللون: '+color+' — القصّة: أوفر سايز — المقاس: '+size+' — السعر: '+price+' ريال — الدفع: '+pay+(disc<price?' (خصم 10% — الإجمالي بعد الخصم: '+disc+' ريال)':'');
  try{const b=new URLSearchParams();b.append('entry.814373607',JSON.stringify({name,phone,city,district,interest}));
  fetch('https://docs.google.com/forms/d/e/1FAIpQLScTKqrDGDQlvq97f44Pyr5snJcdC4gh9jY75T7Z6Oj8UgZGpg/formResponse',{method:'POST',mode:'no-cors',body:b}).catch(()=>{});}catch(err){}
- const lines=['السلام عليكم، أبغى أطلب من متجر الجنز الأسود:','','المنتج: '+prod,'القصّة: أوفر سايز','المقاس: '+(size||'غير محدد'),'طريقة الدفع: '+pay,'الإجمالي: '+disc+' ريال','','الاسم: '+name,'الجوال: '+phone];
+ const lines=['السلام عليكم، أبغى أطلب من متجر الجنز الأسود:','','المنتج: '+prod,'اللون: '+color,'القصّة: أوفر سايز','المقاس: '+size,'طريقة الدفع: '+pay,'الإجمالي: '+disc+' ريال','','الاسم: '+name,'الجوال: '+phone];
  if(city)lines.push('المدينة: '+city); if(district)lines.push('الحي: '+district);
  lines.push('الشحن/الاستلام: خارج الرياض عبر أرامكس خلال 2–3 أيام، وداخل الرياض زيارة أقرب فرع.');
  window.open('https://wa.me/966503079545?text='+encodeURIComponent(lines.join('\n')),'_blank');
@@ -1147,18 +1262,20 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.ser
 (function(){const wrap=document.getElementById('installWrap'),btn=document.getElementById('installBtn');
  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
  if(standalone){wrap.hidden=true;return;}
- let deferred=null,dismissed=false;
+ let deferred=null,dismissed=localStorage.getItem('bj-install-dismissed')==='1';
  addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(!dismissed)wrap.hidden=false;});
  addEventListener('appinstalled',()=>{wrap.hidden=true;});
- document.getElementById('installClose').onclick=()=>{dismissed=true;wrap.hidden=true;};
+ document.getElementById('installClose').onclick=()=>{dismissed=true;localStorage.setItem('bj-install-dismissed','1');wrap.hidden=true;};
  btn.onclick=()=>{if(deferred){deferred.prompt();deferred=null;wrap.hidden=true;}
   else alert(/iphone|ipad|ipod/i.test(navigator.userAgent)?'للتثبيت على آيفون: اضغط «المشاركة» ثم «إضافة إلى الشاشة الرئيسية» ثم «إضافة».':'للتثبيت: افتح قائمة المتصفح واختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».');};
- // إظهار زر التثبيت دائماً خارج وضع التطبيق
- wrap.hidden=false;
+ wrap.hidden=dismissed;
 })();
 
 /* v9 toggles */
+let calcDone=false;
+document.getElementById('calcBtn').addEventListener('click',()=>{calcDone=!!(document.getElementById('h').value&&document.getElementById('w').value);});
 function applyLang(){
+ const _h=document.getElementById('h').value,_w=document.getElementById('w').value;
  document.documentElement.lang=LANG;
  document.documentElement.dir=LANG==='en'?'ltr':'rtl';
  document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(T[LANG][k])el.innerHTML=T[LANG][k];});
@@ -1166,7 +1283,9 @@ function applyLang(){
  document.getElementById('langBtn').textContent=LANG==='en'?'عربي':'EN';
  q.placeholder=LANG==='en'?'Search: set, jumbo, jacket, pants…':'ابحث: طقم، جامبو، جاكيت، بنطلون…';
  document.title=LANG==='en'?'BLACK JEANS | Men\'s Clothing in Riyadh':'الجنز الأسود | ملابس رجالية بالرياض';
- renderCards();renderChips();renderMarquee();renderSel();apply();
+ renderCards();renderChips();renderMarquee();renderSel();apply();renderBag();
+ document.getElementById('h').value=_h;document.getElementById('w').value=_w;
+ if(calcDone&&_h&&_w)document.getElementById('calcBtn').click();
  document.querySelectorAll('.card').forEach(el=>io.observe(el));
 }
 document.getElementById('langBtn').addEventListener('click',()=>{
