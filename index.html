@@ -814,6 +814,54 @@ html[data-theme="dark"] .dot.on{box-shadow:0 0 0 2px #0a0a0a,0 0 0 4.5px #fff}
 html[lang="en"] body{font-family:"Segoe UI",Arial,sans-serif}
 html[lang="en"] .offer{font-family:"Segoe UI",Arial,sans-serif}
 </style>
+
+<style>
+/* v18 Slomo clean merge — presentation only, all functions preserved */
+body{background:var(--paper)}
+.hero{padding:44px 16px 10px}
+.hero .kick2{letter-spacing:.45em;font-size:12px;font-weight:800;color:var(--mut);animation:rise .8s ease both}
+.hero h1{font-size:clamp(56px,15vw,132px);line-height:1.12;letter-spacing:0}
+.hero-frame{display:block;width:min(520px,88vw);aspect-ratio:4/5;margin:26px auto 4px;border-radius:28px;overflow:hidden;background:#f3f3f3;box-shadow:0 40px 80px rgba(0,0,0,.14);animation:rise 1s .2s cubic-bezier(.22,1,.36,1) both}
+.hero-frame img{width:calc(100% - 16px);height:calc(100% - 16px);margin:8px auto;object-fit:contain;object-position:center;will-change:transform}
+.hero-cap{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;font-weight:900;margin-top:14px}
+.hero-cap span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:13px}
+html[data-theme="dark"] .hero-frame{background:#111}
+html[data-theme="dark"] .hero-cap span{background:#141414}
+.card{border:0;border-radius:28px;background:transparent;box-shadow:none;transition:opacity .9s ease,transform .9s cubic-bezier(.22,1,.36,1),box-shadow .3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 30px 60px rgba(0,0,0,.10)}
+.ph{border-radius:28px;background:#f3f3f3}
+.ph img{width:calc(100% - 12px);height:calc(100% - 12px);margin:6px auto;object-fit:contain;object-position:center;background:transparent;transition:opacity .18s,transform .8s cubic-bezier(.22,1,.36,1);will-change:transform}
+.card:hover .ph img{transform:translateY(-4px)}
+.body{text-align:center;align-items:center}
+.dots{justify-content:center}
+.actions{width:100%}
+html[data-theme="dark"] .ph{background:#111}
+html[data-theme="dark"] .card{background:transparent}
+.closing{margin:14px 16px;border-radius:32px;background:#0a0a0a;color:#fff;text-align:center;padding:36px 18px;overflow:hidden}
+.closing h2{font-size:clamp(30px,8vw,54px);font-weight:900;line-height:1.3}
+.closing p{color:#ccc;line-height:1.9;margin:8px auto 18px;max-width:520px}
+.closing .cframe{display:block;width:min(420px,84vw);aspect-ratio:4/5;margin:0 auto 20px;border-radius:28px;overflow:hidden;background:#f3f3f3}
+.closing .cframe img{width:calc(100% - 16px);height:calc(100% - 16px);margin:8px auto;object-fit:contain;object-position:center;will-change:transform}
+.closing a.wa2{display:inline-block;background:#fff;color:#0a0a0a;border-radius:999px;padding:14px 30px;font-weight:900}
+@media(max-width:639px){
+ .grid{grid-template-columns:1fr 1fr;gap:12px}
+ section{padding:12px 12px}
+ .body{padding:12px 8px 14px}
+ .body h3{font-size:14.5px;min-height:3em}
+ .meta{font-size:11.5px;min-height:3.6em}
+ .dot{width:30px;height:30px}
+ .color-name{font-size:12px}
+ .actions{gap:6px}
+ .add,.order{padding:11px 6px;font-size:12px;border-radius:13px}
+ .price-chip{font-size:13px;padding:6px 10px;bottom:10px;inset-inline-end:10px}
+ .badge{font-size:10.5px;padding:5px 9px}
+ .badges{top:10px;inset-inline-start:10px}
+ .sec-head h2{font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){.hero-frame img,.closing .cframe img{transform:none!important}}
+.ph img{color:transparent;font-size:0}
+.badges{z-index:3}.price-chip{z-index:3}
+</style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KDYXHNTXK8"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KDYXHNTXK8');</script>
@@ -821,7 +869,7 @@ html[lang="en"] .offer{font-family:"Segoe UI",Arial,sans-serif}
 <body>
 
 <header class="nav">
-  <img src="assets/light/logo.webp" alt="الجنز الأسود">
+  <img src="https://blackjeans-sa.github.io/assets/light/logo.webp" alt="">
   <div class="brand"><span data-i18n="brand">الجنز الأسود</span><small>BLACK JEANS</small></div>
   <div class="sp"></div>
   <button class="tgl" id="langBtn" type="button" aria-label="Switch language">EN</button>
@@ -846,8 +894,11 @@ html[lang="en"] .offer{font-family:"Segoe UI",Arial,sans-serif}
 </div>
 
 <div class="hero">
-  <span class="kicker" data-i18n="kicker">علامة سعودية بمعايير عالمية ✦ الرياض</span>
-  <h1 data-i18n-html="heroTitle">شوف القطع<br>قبل تخلص <span class="out">مقاساتها</span></h1>
+  <div class="kick2" data-i18n="kicker">NEW COLLECTION</div>
+  <h1 data-i18n-html="heroTitle">وصل الجديد</h1>
+  <p style="font-weight:900;font-size:clamp(18px,4.5vw,26px);color:var(--ink)" data-i18n="heroSub">شوف القطع قبل تخلص مقاساتها</p>
+  <a class="hero-frame" href="products/striped-two-piece-set/" aria-label="طقم قطعتين مخطط"><img fetchpriority="high" decoding="async" data-px="0.05" src="https://blackjeans-sa.github.io/assets/light/set-brown.webp" alt=""></a>
+  <div class="hero-cap"><span data-i18n="heroCap1">الأكثر طلباً</span><span data-i18n="heroCap2">طقم قطعتين مخطط</span><span data-i18n="heroCap3">S – XXL</span></div>
   <p data-i18n="heroText">أطقم وبلوفرات وجاكيتات، ومقاسات جامبو حتى 8XL. اختر قطعتك واطلب واتساب، أو مرّ أقرب فرع من فروعنا الأربعة بالرياض.</p>
   <div class="cta">
     <a class="dark" href="#shop" data-i18n="seePieces">شوف القطع ↓</a>
@@ -906,6 +957,12 @@ html[lang="en"] .offer{font-family:"Segoe UI",Arial,sans-serif}
 <button class="submit" type="submit" data-i18n="submitOrder">احفظ الطلب وافتح واتساب</button>
 <p id="formMsg" style="color:#c0392b;font-weight:800"></p>
 </form></div></section>
+<section class="closing">
+  <a class="cframe" href="products/cotton-lapel-set/" aria-label="طقم قطن مريح بياقة لابيل"><img loading="lazy" decoding="async" data-px="0.05" src="https://blackjeans-sa.github.io/assets/light/cotton-lapel-set-black.webp" alt=""></a>
+  <h2 data-i18n="closingTitle">مقاسك موجود عندنا</h2>
+  <p data-i18n="closingText">اكتب مقاسك بالواتساب ونساعدك تختار القطعة واللون والمقاس المضبوط.</p>
+  <a class="wa2" href="https://wa.me/966503079545?text=%D9%85%D9%82%D8%A7%D8%B3%D9%8A%3A%20" target="_blank" rel="noopener" data-i18n="closingBtn">اكتب مقاسك</a>
+</section>
 <footer>
   <b data-i18n="brand">الجنز الأسود</b><br><span data-i18n="footerText">
   علامة سعودية بمعايير عالمية · للاستفسار والطلب: 0503079545<br>
@@ -919,7 +976,7 @@ html[lang="en"] .offer{font-family:"Segoe UI",Arial,sans-serif}
 <a class="fab" href="https://wa.me/966503079545" target="_blank" rel="noopener" aria-label="واتساب 0503079545" title="واتساب"><svg viewBox="0 0 32 32" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.5.8 4.9 2.2 7L4.6 28l6.3-1.6c1.6.9 3.3 1.3 5.1 1.3 6.6 0 12-5.3 12-11.9C28 8.3 22.6 3 16 3zm5.9 16.7c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4-4.9-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg></a>
 
 <script>
-const IMG="assets/light/";
+const IMG="https://blackjeans-sa.github.io/assets/light/";
 const WA="https://wa.me/966503079545?text=";
 const P=[
  {n:"طقم قطعتين مخطط",p:420,s:"S – XXL",c:"بني · فحمي · عنابي · كحلي",cat:"أطقم",img:"set-brown.webp",url:"products/striped-two-piece-set/",dots:["#7a5230","#3a3a3a","#6e1423","#1c2b4a"],cols:[{name:"بني",img:"set-brown.webp"},{name:"فحمي",img:"set-charcoal.webp"},{name:"عنابي",img:"set-burgundy.webp"},{name:"كحلي",img:"set-navy.webp"}],tag:"الأكثر طلباً"},
@@ -946,8 +1003,8 @@ const EN_CAT={"أطقم":"Sets","بلوفرات":"Pullovers","جاكيتات":"J
 const EN_COLOR={"بني":"Brown","فحمي":"Charcoal","عنابي":"Burgundy","كحلي":"Navy","لحمي":"Lahmi (skin pink)","رمادي فاتح":"Light Grey","أسود":"Black","شمامي":"Shamami","أبيض":"White","أخضر تركوازي":"Turquoise Green","ليموني":"Lime","رمادي":"Grey","سماوي":"Sky Blue","كوفي":"Coffee","زيتوني":"Olive","بيج":"Beige","زيتي":"Olive","فيراني":"Ferrani Grey","رصاصي":"Grey","أزرق فاتح":"Light Blue"};
 const EN_TAG={"الأكثر طلباً":"Best Seller","عرض خاص":"Special Offer","جامبو":"Jumbo"};
 const T={
- ar:{brand:"الجنز الأسود",waOrder:"اطلب واتساب",offerTitle:"لا يفوّتكم",offerSub:"أقوى العروض بجميع فروع الجنز الأسود بالرياض",offerJackets:"جاكيتات وبلوفرات",offerPullovers:"بلوفرات",was:"سابقاً",now:"حالياً",offerHurry:"لحّق مقاسك قبل نفاذ الكمية",nearestBranch:"شوف أقرب فرع",tapOffers:"اضغط هنا لمشاهدة العروض 👆",kicker:"علامة سعودية بمعايير عالمية ✦ الرياض",heroTitle:'شوف القطع<br>قبل تخلص <span class="out">مقاساتها</span>',heroText:"أطقم وبلوفرات وجاكيتات، ومقاسات جامبو حتى 8XL. اختر قطعتك واطلب واتساب، أو مرّ أقرب فرع من فروعنا الأربعة بالرياض.",seePieces:"شوف القطع ↓",collection:"المجموعة",empty:"ما لقينا قطعة بهذا الاسم، جرّب كلمة ثانية.",calcTitle:"احسب مقاسك",calcText:"قطعنا الحالية قصّتها أوفر سايز أوسع بمقاس، فغالباً تختار مقاس أصغر بدرجة من مقاسك المعتاد. النتيجة إرشادية، وتأكد منا بالواتساب قبل الطلب.",height:"الطول (سم)",weight:"الوزن (كجم)",calcBtn:"احسب",branchesTitle:"فروعنا بالرياض",fourBranches:"٤ فروع",br1:"الروضة ١",br2:"الروضة ٢",br3:"إشبيليا",br4:"العارض",br1d:"بجانب صيدلية الدواء، مخرج ١١، شارع عبدالرحمن الغافقي",br2d:"بجانب العربية للعود",br3d:"طريق الإمام عبدالله بن سعود بن عبدالعزيز الفرعي",br4d:"شارع ريحانة بنت زيد",mapLink:"الموقع على الخريطة ←",orderNow:"اطلب الآن",orderText:"عبّ بياناتك ويُحفظ طلبك عندنا ويُفتح واتساب للتأكيد على 0503079545. خصم 10% عند التقسيط عبر تابي أو تمارا (لا يشمل عرض TRENDY بـ99). الشحن خارج الرياض بأرامكس 2–3 أيام، وداخل الرياض من أقرب فرع.",fNameL:"الاسم",fPhoneL:"الجوال",fCityL:"المدينة",fDistrictL:"الحي",fProductL:"المنتج",fSizeL:"المقاس",fPayL:"طريقة الدفع",payWa:"واتساب / عند الاستلام",payTabby:"تابي — خصم 10%",payTamara:"تمارا — خصم 10%",submitOrder:"احفظ الطلب وافتح واتساب",footerText:"علامة سعودية بمعايير عالمية · للاستفسار والطلب: 0503079545<br>الشحن خارج الرياض بأرامكس خلال ٢–٣ أيام، وداخل الرياض من أقرب فرع.",g1:"دليل المقاسات الجامبو",g2:"دليل الأوفر سايز",g3:"ملابس رجالية بالرياض",g4:"كولكشن الشتاء",installApp:"ثبّت تطبيق الجنز الأسود",install:"تثبيت"},
- en:{brand:"BLACK JEANS",waOrder:"Order on WhatsApp",offerTitle:"Don't Miss Out",offerSub:"The strongest offers at all BLACK JEANS branches in Riyadh",offerJackets:"Jackets & Pullovers",offerPullovers:"Pullovers",was:"Was",now:"Now",offerHurry:"Grab your size before it runs out",nearestBranch:"Find Nearest Branch",tapOffers:"Tap here to watch the offers 👆",kicker:"A Saudi brand with global standards ✦ Riyadh",heroTitle:'See the pieces<br>before sizes <span class="out">run out</span>',heroText:"Sets, pullovers and jackets, plus jumbo sizes up to 8XL. Pick your piece and order on WhatsApp, or visit the nearest of our four Riyadh branches.",seePieces:"See the Pieces ↓",collection:"The Collection",empty:"No piece found with that name, try another word.",calcTitle:"Find Your Size",calcText:"Our current pieces are oversize — one size wider — so you will usually pick one size smaller than your usual. The result is indicative; confirm with us on WhatsApp before ordering.",height:"Height (cm)",weight:"Weight (kg)",calcBtn:"Calculate",branchesTitle:"Our Riyadh Branches",fourBranches:"4 branches",br1:"Al Rawdah 1",br2:"Al Rawdah 2",br3:"Ishbiliyah",br4:"Al Arid",br1d:"Next to Al Dawaa Pharmacy, Exit 11, Abdulrahman Al Ghafqi Street",br2d:"Next to Arabian Oud",br3d:"Imam Abdullah bin Saud bin Abdulaziz Branch Road",br4d:"Rihana bint Zaid Street",mapLink:"Location on Map →",orderNow:"Order Now",orderText:"Fill in your details; your order is saved with us and WhatsApp opens to confirm on 0503079545. 10% off with Tabby or Tamara installments (excludes the TRENDY 99 offer). Shipping outside Riyadh via Aramex in 2–3 days; inside Riyadh from the nearest branch.",fNameL:"Name",fPhoneL:"Mobile",fCityL:"City",fDistrictL:"District",fProductL:"Product",fSizeL:"Size",fPayL:"Payment Method",payWa:"WhatsApp / Cash on Delivery",payTabby:"Tabby — 10% off",payTamara:"Tamara — 10% off",submitOrder:"Save Order & Open WhatsApp",footerText:"A Saudi brand with global standards · Enquiries & orders: 0503079545<br>Shipping outside Riyadh via Aramex in 2–3 days; inside Riyadh from the nearest branch.",g1:"Jumbo Size Guide",g2:"Oversize Guide",g3:"Men's Clothing in Riyadh",g4:"Winter Collection",installApp:"Install the BLACK JEANS app",install:"Install"}
+ ar:{brand:"الجنز الأسود",waOrder:"اطلب واتساب",offerTitle:"لا يفوّتكم",offerSub:"أقوى العروض بجميع فروع الجنز الأسود بالرياض",offerJackets:"جاكيتات وبلوفرات",offerPullovers:"بلوفرات",was:"سابقاً",now:"حالياً",offerHurry:"لحّق مقاسك قبل نفاذ الكمية",nearestBranch:"شوف أقرب فرع",tapOffers:"اضغط هنا لمشاهدة العروض 👆",kicker:"NEW COLLECTION",heroTitle:'وصل الجديد',heroSub:'شوف القطع قبل تخلص مقاساتها',heroText:"أطقم وبلوفرات وجاكيتات، ومقاسات جامبو حتى 8XL. اختر قطعتك واطلب واتساب، أو مرّ أقرب فرع من فروعنا الأربعة بالرياض.",seePieces:"شوف القطع ↓",collection:"المجموعة",empty:"ما لقينا قطعة بهذا الاسم، جرّب كلمة ثانية.",calcTitle:"احسب مقاسك",calcText:"قطعنا الحالية قصّتها أوفر سايز أوسع بمقاس، فغالباً تختار مقاس أصغر بدرجة من مقاسك المعتاد. النتيجة إرشادية، وتأكد منا بالواتساب قبل الطلب.",height:"الطول (سم)",weight:"الوزن (كجم)",calcBtn:"احسب",branchesTitle:"فروعنا بالرياض",fourBranches:"٤ فروع",br1:"الروضة ١",br2:"الروضة ٢",br3:"إشبيليا",br4:"العارض",br1d:"بجانب صيدلية الدواء، مخرج ١١، شارع عبدالرحمن الغافقي",br2d:"بجانب العربية للعود",br3d:"طريق الإمام عبدالله بن سعود بن عبدالعزيز الفرعي",br4d:"شارع ريحانة بنت زيد",mapLink:"الموقع على الخريطة ←",orderNow:"اطلب الآن",orderText:"عبّ بياناتك ويُحفظ طلبك عندنا ويُفتح واتساب للتأكيد على 0503079545. خصم 10% عند التقسيط عبر تابي أو تمارا (لا يشمل عرض TRENDY بـ99). الشحن خارج الرياض بأرامكس 2–3 أيام، وداخل الرياض من أقرب فرع.",fNameL:"الاسم",fPhoneL:"الجوال",fCityL:"المدينة",fDistrictL:"الحي",fProductL:"المنتج",fSizeL:"المقاس",fPayL:"طريقة الدفع",payWa:"واتساب / عند الاستلام",payTabby:"تابي — خصم 10%",payTamara:"تمارا — خصم 10%",submitOrder:"احفظ الطلب وافتح واتساب",footerText:"علامة سعودية بمعايير عالمية · للاستفسار والطلب: 0503079545<br>الشحن خارج الرياض بأرامكس خلال ٢–٣ أيام، وداخل الرياض من أقرب فرع.",g1:"دليل المقاسات الجامبو",g2:"دليل الأوفر سايز",g3:"ملابس رجالية بالرياض",g4:"كولكشن الشتاء",installApp:"ثبّت تطبيق الجنز الأسود",install:"تثبيت",closingTitle:"مقاسك موجود عندنا",closingText:"اكتب مقاسك بالواتساب ونساعدك تختار القطعة واللون والمقاس المضبوط.",closingBtn:"اكتب مقاسك",heroCap1:"الأكثر طلباً",heroCap2:"طقم قطعتين مخطط",heroCap3:"S – XXL"},
+ en:{brand:"BLACK JEANS",waOrder:"Order on WhatsApp",offerTitle:"Don't Miss Out",offerSub:"The strongest offers at all BLACK JEANS branches in Riyadh",offerJackets:"Jackets & Pullovers",offerPullovers:"Pullovers",was:"Was",now:"Now",offerHurry:"Grab your size before it runs out",nearestBranch:"Find Nearest Branch",tapOffers:"Tap here to watch the offers 👆",kicker:"NEW COLLECTION",heroTitle:'New Collection',heroSub:'See the pieces before sizes run out',heroText:"Sets, pullovers and jackets, plus jumbo sizes up to 8XL. Pick your piece and order on WhatsApp, or visit the nearest of our four Riyadh branches.",seePieces:"See the Pieces ↓",collection:"The Collection",empty:"No piece found with that name, try another word.",calcTitle:"Find Your Size",calcText:"Our current pieces are oversize — one size wider — so you will usually pick one size smaller than your usual. The result is indicative; confirm with us on WhatsApp before ordering.",height:"Height (cm)",weight:"Weight (kg)",calcBtn:"Calculate",branchesTitle:"Our Riyadh Branches",fourBranches:"4 branches",br1:"Al Rawdah 1",br2:"Al Rawdah 2",br3:"Ishbiliyah",br4:"Al Arid",br1d:"Next to Al Dawaa Pharmacy, Exit 11, Abdulrahman Al Ghafqi Street",br2d:"Next to Arabian Oud",br3d:"Imam Abdullah bin Saud bin Abdulaziz Branch Road",br4d:"Rihana bint Zaid Street",mapLink:"Location on Map →",orderNow:"Order Now",orderText:"Fill in your details; your order is saved with us and WhatsApp opens to confirm on 0503079545. 10% off with Tabby or Tamara installments (excludes the TRENDY 99 offer). Shipping outside Riyadh via Aramex in 2–3 days; inside Riyadh from the nearest branch.",fNameL:"Name",fPhoneL:"Mobile",fCityL:"City",fDistrictL:"District",fProductL:"Product",fSizeL:"Size",fPayL:"Payment Method",payWa:"WhatsApp / Cash on Delivery",payTabby:"Tabby — 10% off",payTamara:"Tamara — 10% off",submitOrder:"Save Order & Open WhatsApp",footerText:"A Saudi brand with global standards · Enquiries & orders: 0503079545<br>Shipping outside Riyadh via Aramex in 2–3 days; inside Riyadh from the nearest branch.",g1:"Jumbo Size Guide",g2:"Oversize Guide",g3:"Men's Clothing in Riyadh",g4:"Winter Collection",installApp:"Install the BLACK JEANS app",install:"Install",closingTitle:"Your size is here",closingText:"Write your size on WhatsApp and we will help you pick the right piece, color and size.",closingBtn:"Write Your Size",heroCap1:"Best Seller",heroCap2:"Striped Two-Piece Set",heroCap3:"S – XXL"}
 };
 const nm=x=>LANG==='en'?(EN_NAME[x.n]||x.n):x.n;
 const colName=c=>LANG==='en'?(EN_COLOR[c]||c):c;
@@ -958,7 +1015,7 @@ const grid=document.getElementById('grid'),count=document.getElementById('count'
 const SAR=`<svg class="sar-icon" viewBox="0 0 1124.14 1256.39" role="img" aria-label="ريال سعودي" focusable="false"><path d="M699.62,1113.02h0c-20.06,44.48-33.32,92.75-38.4,143.37l424.51-90.24c20.06-44.47,33.31-92.75,38.4-143.37l-424.51,90.24Z"/><path d="M1085.73,895.8c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.33v-135.2l292.27-62.11c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.27V66.13c-50.67,28.45-95.67,66.32-132.25,110.99v403.35l-132.25,28.11V0c-50.67,28.44-95.67,66.32-132.25,110.99v525.69l-295.91,62.88c-20.06,44.47-33.33,92.75-38.42,143.37l334.33-71.05v170.26l-358.3,76.14c-20.06,44.47-33.32,92.75-38.4,143.37l375.04-79.7c30.53-6.35,56.77-24.4,73.83-49.24l68.78-101.97v-.02c7.14-10.55,11.3-23.27,11.3-36.97v-149.98l132.25-28.11v270.4l424.53-90.28Z"/></svg>`;
 function renderCards(){grid.innerHTML=P.map((x,pi)=>`
 <article class="card ${x.cat==='أطقم'?'is-set':(x.cat==='بلوفرات'||x.n.includes('بلوفر')||x.n.includes('سويتر')?'is-top':'')}" data-cat="${x.cat}" data-name="${x.n} ${x.c} ${x.cat} ${EN_NAME[x.n]||''} ${x.cols.map(c=>EN_COLOR[c.name]||'').join(' ')} ${EN_CAT[x.cat]||''}" data-pi="${pi}">
- <div class="ph"><a href="${x.url}" aria-label="${nm(x)}"><img loading="lazy" src="${IMG+x.cols[selColor[pi]].img}" alt="${nm(x)}"></a>
+ <div class="ph"><a href="${x.url}" aria-label="${nm(x)}"><img loading="lazy" decoding="async" src="${IMG+x.cols[selColor[pi]].img}" alt=""></a>
  <span class="badges">${x.cat!=='جامبو'?`<span class="badge new">${LANG==='en'?'New':'جديد'}</span>`:''}${x.tag?`<span class="badge${x.offer?' offer':(x.tag.includes('الأكثر')?' hot':'')}">${LANG==='en'?(EN_TAG[x.tag]||x.tag):x.tag}</span>`:''}</span>
  <span class="price-chip${x.offer?' offer-price':''}">${x.old?`<s>${x.old}</s>`:''}${x.p}${SAR}</span></div>
  <div class="body"><h3><a href="${x.url}">${nm(x)}</a></h3>
@@ -1010,7 +1067,7 @@ grid.addEventListener('click',e=>{
   card.querySelectorAll('.dot').forEach(d=>{d.classList.toggle('on',d===dot);d.setAttribute('aria-pressed',d===dot);});
   img.style.opacity='0.25';
   const pre=new Image();
-  pre.onload=()=>{img.src=IMG+dot.dataset.img;img.alt=card.querySelector('h3').textContent.trim()+' — '+dot.dataset.color;img.style.opacity='1';};
+  pre.onload=()=>{img.src=IMG+dot.dataset.img;img.alt='';img.style.opacity='1';};
   pre.onerror=()=>{img.style.opacity='1';};
   pre.src=IMG+dot.dataset.img;
   selColor[+card.dataset.pi]=+dot.dataset.i; card.querySelector('.color-name').textContent=colName(dot.dataset.color);
@@ -1119,6 +1176,12 @@ document.getElementById('themeBtn').addEventListener('click',()=>{
  applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
 });
 if(LANG==='en')applyLang();
+
+/* v18 gentle parallax, images stay fully inside frame */
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const els=[...document.querySelectorAll('[data-px]')];let tick=false;
+function upd(){const vh=innerHeight;els.forEach(el=>{const r=el.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;const p=(r.top+r.height/2-vh/2)/vh;el.style.transform='translateY('+(-p*parseFloat(el.dataset.px)*60).toFixed(1)+'px)';});tick=false;}
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});upd();})();
 </script>
 </body>
 </html>
