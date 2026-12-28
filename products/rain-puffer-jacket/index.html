@@ -37,6 +37,29 @@ dialog{border:0;padding:0;background:#000;max-width:100vw;max-height:100vh}dialo
 dialog button{position:fixed;top:14px;inset-inline-end:14px;background:#fff;border:0;border-radius:50%;width:44px;height:44px;font-size:20px;cursor:pointer}</style><!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KDYXHNTXK8"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KDYXHNTXK8');</script>
+
+<style>/* v26 product share */
+.share-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:2px 0 8px}
+.share-row .price{margin:0}
+.share-btn{display:inline-flex;align-items:center;gap:8px;border:1.5px solid #0a0a0a;background:#fff;color:#0a0a0a;border-radius:999px;padding:10px 18px;font:inherit;font-weight:900;font-size:14.5px;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.08);transition:transform .18s ease,background .18s ease,color .18s ease}
+.share-btn:hover{background:#0a0a0a;color:#fff;transform:translateY(-1px)}
+.share-btn:active{transform:scale(.96)}
+.share-btn:focus-visible{outline:3px solid #0a0a0a;outline-offset:2px}
+.share-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.share-overlay{position:fixed;inset:0;z-index:94;background:rgba(0,0,0,.42);opacity:0;pointer-events:none;transition:opacity .25s ease}
+.share-overlay.on{opacity:1;pointer-events:auto}
+.share-sheet{position:fixed;z-index:95;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);transform:translate(-50%,24px);width:min(420px,calc(100vw - 28px));background:#fff;color:#0a0a0a;border-radius:24px;padding:18px;box-shadow:0 28px 70px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:transform .28s cubic-bezier(.22,1,.36,1),opacity .25s ease}
+.share-sheet.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.share-sheet h2{font-size:18px;margin:0 0 4px 34px;line-height:1.5}
+.share-sheet p{color:#666;font-size:13.5px;font-weight:700;line-height:1.7;margin:0 0 14px;overflow-wrap:anywhere}
+.share-close{position:absolute;top:12px;inset-inline-end:12px;width:34px;height:34px;border:0;border-radius:50%;background:#f0f0f0;font-size:16px;cursor:pointer}
+.share-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.share-actions button,.share-actions a{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:16px;padding:14px 10px;font-weight:900;font-size:14.5px;text-decoration:none;cursor:pointer;font:inherit}
+.share-copy{border:1.5px solid #0a0a0a;background:#fff;color:#0a0a0a}
+.share-wa{border:0;background:#177245;color:#fff}
+.share-toast{position:fixed;z-index:96;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);transform:translate(-50%,16px);background:#0a0a0a;color:#fff;border-radius:999px;padding:11px 20px;font-weight:900;font-size:13.5px;opacity:0;pointer-events:none;transition:.3s ease;max-width:88vw;text-align:center}
+.share-toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
 </head><body>
 <header><a href="../../"><img src="../../assets/light/logo.webp" alt="شعار الجنز الأسود"></a>
 <a class="brand" href="../../">الجنز الأسود | Black Jeans</a><span class="tag">علامة سعودية بمعايير عالمية 🇸🇦</span></header>
@@ -49,7 +72,7 @@ dialog button{position:fixed;top:14px;inset-inline-end:14px;background:#fff;bord
 <div class="thumbs" id="thumbs"></div></div>
 <div>
 <h1>جاكيت منفخ رجالي ضد المطر سماوي</h1>
-<p class="price">230 ريال</p>
+<div class="share-row"><p class="price">230 ريال</p><button class="share-btn" id="shareProductBtn" type="button" aria-label="مشاركة المنتج" title="مشاركة المنتج"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.7 6.8-4.1M8.6 13.3l6.8 4.1"/></svg><span>مشاركة</span></button></div>
 <span class="badge">قصّة أوفر سايز Oversize</span>
 <p class="note">هذا المنتج من منتجات المتجر الحالية بقصّة أوفر سايز، وهي أوسع بمقاس من القصّة العادية — اختر مقاساً أصغر بدرجة من مقاسك المعتاد. متردد؟ <a href="../../#size">جرّب حاسبة المقاس</a>.</p>
 <p>جاكيت منفخ خفيف بياقة عالية، مناسب لأيام الشتاء والمطر في الرياض.</p>
@@ -71,7 +94,7 @@ dialog button{position:fixed;top:14px;inset-inline-end:14px;background:#fff;bord
 </form>
 <p><a href="../../">← رجوع لمتجر الجنز الأسود</a> · <a href="../../#branches">فروعنا في الرياض</a></p>
 </div></div>
-<h2>منتجات مشابهة من الجنز الأسود</h2><div class="rel"><a href="../striped-two-piece-set/"><img loading="lazy" src="../../assets/light/set-brown.webp" alt="طقم قطعتين رجالي مخطّط من الجنز الأسود"><b>طقم قطعتين رجالي مخطّط</b><br>420 ريال</a><a href="../zip-jacket/"><img loading="lazy" src="../../assets/light/jacket-lime.webp" alt="جاكيت شتوي رجالي مبطّن بسحاب من الجنز الأسود"><b>جاكيت شتوي رجالي مبطّن بسحاب</b><br>330 ريال</a><a href="../puffer-jacket/"><img loading="lazy" src="../../assets/light/puffer-beige.webp" alt="جاكيت منفخ رجالي بياقة عالية بيج من الجنز الأسود"><b>جاكيت منفخ رجالي بياقة عالية بيج</b><br>240 ريال</a><a href="../parachute-jacket/"><img loading="lazy" src="../../assets/light/parachute-white.webp" alt="جاكيت برشوت رجالي بمربعات مبطّنة من الجنز الأسود"><b>جاكيت برشوت رجالي بمربعات مبطّنة</b><br>330 ريال</a><a href="../trendy-puffer-jacket/"><img loading="lazy" src="../../assets/light/trendy-olive.webp" alt="جاكيت منفخ برشوت رجالي TRENDY من الجنز الأسود"><b>جاكيت منفخ برشوت رجالي TRENDY</b><br>200 ريال</a><a href="../classic-pants/"><img loading="lazy" src="../../assets/light/pants-charcoal.webp" alt="بنطلون كلاسيك رسمي رجالي من الجنز الأسود"><b>بنطلون كلاسيك رسمي رجالي</b><br>180 ريال</a></div>
+<h2>منتجات مشابهة من الجنز الأسود</h2><div class="rel"><a href="../striped-two-piece-set/"><img loading="lazy" src="../../assets/light/set-brown.webp" alt="طقم قطعتين رجالي مخطّط من الجنز الأسود"><b>طقم قطعتين رجالي مخطّط</b><br>420 ريال</a><a href="../zip-jacket/"><img loading="lazy" src="../../assets/light/jacket-lime.webp" alt="جاكيت شتوي رجالي مبطّن بسحاب من الجنز الأسود"><b>جاكيت شتوي رجالي مبطّن بسحاب</b><br>330 ريال</a><a href="../puffer-jacket/"><img loading="lazy" src="../../assets/light/puffer-beige.webp" alt="جاكيت منفخ رجالي بياقة عالية كوفي من الجنز الأسود"><b>جاكيت منفخ رجالي بياقة عالية كوفي</b><br>240 ريال</a><a href="../parachute-jacket/"><img loading="lazy" src="../../assets/light/parachute-white.webp" alt="جاكيت برشوت رجالي بمربعات مبطّنة من الجنز الأسود"><b>جاكيت برشوت رجالي بمربعات مبطّنة</b><br>330 ريال</a><a href="../trendy-puffer-jacket/"><img loading="lazy" src="../../assets/light/trendy-olive.webp" alt="جاكيت منفخ برشوت رجالي TRENDY من الجنز الأسود"><b>جاكيت منفخ برشوت رجالي TRENDY</b><br>200 ريال</a><a href="../classic-pants/"><img loading="lazy" src="../../assets/light/pants-charcoal.webp" alt="بنطلون كلاسيك رسمي رجالي من الجنز الأسود"><b>بنطلون كلاسيك رسمي رجالي</b><br>180 ريال</a></div>
 </main>
 <footer>الجنز الأسود | Black Jeans — علامة سعودية بمعايير عالمية. فروع الرياض: الروضة 1 بجانب صيدلية الدواء، الروضة 2 بجانب العربية للعود، إشبيلية، العارض. واتساب: <a href="https://wa.me/966503079545">0503079545</a></footer>
 <dialog id="viewer"><button id="viewerClose" aria-label="إغلاق">✕</button><img id="hqImg" alt=""></dialog>
@@ -123,4 +146,55 @@ $('orderForm').addEventListener('submit',function(e){e.preventDefault();
 });
 render();
 })();</script>
+
+<div class="share-overlay" id="shareOverlay"></div>
+<div class="share-sheet" id="shareSheet" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="shareTitle">
+ <button class="share-close" id="shareClose" type="button" aria-label="إغلاق">✕</button>
+ <h2 id="shareTitle">مشاركة المنتج</h2><p id="shareText"></p>
+ <div class="share-actions">
+  <button class="share-copy" id="shareCopy" type="button">نسخ الرابط</button>
+  <a class="share-wa" id="shareWa" target="_blank" rel="noopener" href="https://wa.me/">مشاركة واتساب</a>
+ </div>
+</div>
+<div class="share-toast" id="shareToast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+ var btn=document.getElementById('shareProductBtn');if(!btn)return;
+ var P=window.PRODUCT||{};
+ var canon=document.querySelector('link[rel="canonical"]');
+ var url=canon?canon.href:location.href.split('#')[0];
+ var name=P.name||document.querySelector('h1').textContent.trim();
+ var price=P.price;
+ var text='شوف هذي القطعة من الجنز الأسود: '+name+(price?' — '+price+' ريال':'')+'\n'+url;
+ var sheet=document.getElementById('shareSheet'),overlay=document.getElementById('shareOverlay'),toast=document.getElementById('shareToast'),toastT;
+ function showToast(m){toast.textContent=m;toast.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){toast.classList.remove('on');},1900);}
+ function openSheet(){
+  document.getElementById('shareText').textContent=text;
+  document.getElementById('shareWa').href='https://wa.me/?text='+encodeURIComponent(text);
+  sheet.classList.add('on');overlay.classList.add('on');sheet.setAttribute('aria-hidden','false');
+  document.getElementById('shareCopy').focus();
+ }
+ function closeSheet(){sheet.classList.remove('on');overlay.classList.remove('on');sheet.setAttribute('aria-hidden','true');btn.focus();}
+ btn.addEventListener('click',function(){
+  if(navigator.share){
+   navigator.share({title:name,text:text,url:url}).catch(function(e){if(!e||e.name!=='AbortError')openSheet();});
+  }else openSheet();
+ });
+ document.getElementById('shareClose').addEventListener('click',closeSheet);
+ overlay.addEventListener('click',closeSheet);
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sheet.classList.contains('on'))closeSheet();});
+ document.getElementById('shareCopy').addEventListener('click',function(){
+  function done(ok){if(ok){closeSheet();showToast('✓ تم نسخ رابط المنتج');}else showToast('تعذّر النسخ، انسخ الرابط من الأعلى');}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+   navigator.clipboard.writeText(url).then(function(){done(true);},function(){fallback();});
+  }else fallback();
+  function fallback(){
+   var ta=document.createElement('textarea');ta.value=url;ta.setAttribute('readonly','');
+   ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+   var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+   ta.remove();done(ok);
+  }
+ });
+})();
+</script>
 </body></html>
