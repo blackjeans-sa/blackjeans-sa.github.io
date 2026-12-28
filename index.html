@@ -1100,7 +1100,7 @@ function renderCards(){grid.innerHTML=P.map((x,pi)=>`
  <select class="size-sel" data-pi="${pi}" aria-label="${LANG==='en'?'Choose size':'اختر المقاس'}"><option value="">${LANG==='en'?'Choose size':'اختر المقاس'}</option>${sizesOf(x).map(z=>`<option value="${z}"${selSize[pi]===z?' selected':''}>${z}</option>`).join('')}</select>
  <div class="actions">
  <button class="add" type="button" data-pi="${pi}" data-name="${x.n}" data-price="${x.p}" data-color="${x.cols[selColor[pi]].name}">${LANG==='en'?'＋ Add to Bag':'＋ أضف للكيس'}</button>
- <a class="order" target="_blank" rel="noopener" href="${WA+encodeURIComponent('حياك الله، أبغى أطلب: '+x.n+' — اللون: '+x.cols[selColor[pi]].name+' ('+x.p+' ريال). مقاسي: ')}">WhatsApp</a>
+ <a class="order" target="_blank" rel="noopener" href="${WA+encodeURIComponent('حياك الله، أبغى أطلب: '+x.n+' — اللون: '+x.cols[selColor[pi]].name+' ('+x.p+' ريال). مقاسي: '+(selSize[pi]||''))}">WhatsApp</a>
  </div>
  </div></article>`).join('');
  document.querySelectorAll('.card').forEach(el=>{el.classList.add('show');});
@@ -1245,7 +1245,7 @@ function renderOrderOpts(){
 function renderSel(){sel.innerHTML=P.map((x,i)=>`<option value="${x.n}" data-p="${x.p}" data-pi="${i}">${nm(x)} — ${x.p} ر.س</option>`).join('');sel.selectedIndex=orderPi;renderOrderOpts();}
 function syncOrderForm(pi){orderPi=pi;sel.selectedIndex=pi;renderOrderOpts();}
 sel.addEventListener('change',()=>{orderPi=+sel.selectedOptions[0].dataset.pi;renderOrderOpts();});
-fColor.addEventListener('change',()=>{selColor[orderPi]=fColor.selectedIndex;renderCards();apply();});
+fColor.addEventListener('change',()=>{selColor[orderPi]=fColor.selectedIndex;renderCards();apply();const card=document.querySelector(`.card[data-pi="${orderPi}"]`);if(card)syncCardOrder(card);});
 fSize.addEventListener('change',()=>{selSize[orderPi]=fSize.value;const card=document.querySelector(`.card[data-pi="${orderPi}"]`);if(card){card.querySelector('.size-sel').value=fSize.value;syncCardOrder(card);}});
 renderSel();
 document.getElementById('orderForm').addEventListener('submit',e=>{
@@ -1282,6 +1282,12 @@ let calcDone=false;
 document.getElementById('calcBtn').addEventListener('click',()=>{calcDone=!!(document.getElementById('h').value&&document.getElementById('w').value);});
 function applyLang(){
  const _h=document.getElementById('h').value,_w=document.getElementById('w').value;
+ /* v23: snapshot order-form sync state so language toggle never loses it */
+ const _ord={pi:orderPi,color:selColor[orderPi],size:selSize[orderPi],
+  pay:document.getElementById('fPay').value,
+  name:document.getElementById('fName').value,phone:document.getElementById('fPhone').value,
+  city:document.getElementById('fCity').value,district:document.getElementById('fDistrict').value,
+  msg:document.getElementById('formMsg').textContent};
  document.documentElement.lang=LANG;
  document.documentElement.dir=LANG==='en'?'ltr':'rtl';
  document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(T[LANG][k])el.innerHTML=T[LANG][k];});
@@ -1290,6 +1296,14 @@ function applyLang(){
  q.placeholder=LANG==='en'?'Search: set, jumbo, jacket, pants…':'ابحث: طقم، جامبو، جاكيت، بنطلون…';
  document.title=LANG==='en'?'BLACK JEANS | Men\'s Clothing in Riyadh':'الجنز الأسود | ملابس رجالية بالرياض';
  renderCards();renderChips();renderMarquee();renderSel();apply();renderBag();
+ /* v23: restore order-form sync exactly as before the toggle */
+ orderPi=_ord.pi;selColor[orderPi]=_ord.color;selSize[orderPi]=_ord.size;
+ sel.selectedIndex=orderPi;renderOrderOpts();
+ document.getElementById('fPay').value=_ord.pay;
+ document.getElementById('fName').value=_ord.name;document.getElementById('fPhone').value=_ord.phone;
+ document.getElementById('fCity').value=_ord.city;document.getElementById('fDistrict').value=_ord.district;
+ document.getElementById('formMsg').textContent=_ord.msg;
+ document.querySelectorAll('.card').forEach(el=>syncCardOrder(el));
  document.getElementById('h').value=_h;document.getElementById('w').value=_w;
  if(calcDone&&_h&&_w)document.getElementById('calcBtn').click();
  document.querySelectorAll('.card').forEach(el=>io.observe(el));
