@@ -586,7 +586,7 @@
 :root{--ink:#0a0a0a;--paper:#fafafa;--mut:#6b6b6b;--line:#e7e7e7;--card:#fff;--radius:26px}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
-body{font-family:"Thmanyah","Almarai","Segoe UI",Tahoma,Arial,sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden;transition:background .3s,color .3s}
+body{font-family:"Thmanyah","Almarai","Segoe UI",Tahoma,Arial,sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit;cursor:pointer}
@@ -618,9 +618,6 @@ button{font-family:inherit;cursor:pointer}
 
 /* واجهة */
 .hero{padding:118px 20px 8px;text-align:center;position:relative}
-.hero::before{content:"";position:absolute;inset:0;background:
- radial-gradient(560px 300px at 85% 0%,rgba(0,0,0,.07),transparent 60%),
- radial-gradient(480px 280px at 10% 30%,rgba(0,0,0,.05),transparent 60%);pointer-events:none}
 .kicker{display:inline-block;border:1px solid var(--line);background:#fff;border-radius:999px;
  padding:6px 14px;font-size:12px;font-weight:800;letter-spacing:1px;animation:rise .7s ease both}
 .hero h1{font-size:clamp(38px,10.5vw,78px);line-height:1.05;font-weight:900;letter-spacing:-1.5px;margin:16px 0 8px;animation:rise .7s .08s ease both}
@@ -737,17 +734,15 @@ footer b{color:var(--ink);font-size:17px}
 .offer-wrap{padding:96px 16px 0}
 .offer{position:relative;display:block;overflow:hidden;border-radius:32px;color:#fff;text-align:center;
  font-family:"Thmanyah","Almarai",serif;padding:30px 18px 26px;
- background:radial-gradient(420px 260px at 92% -10%,rgba(255,255,255,.20),transparent 60%),
- radial-gradient(380px 240px at 4% 112%,rgba(0,0,0,.24),transparent 60%),
- linear-gradient(145deg,#d80f2d,#a5071f 72%);box-shadow:0 24px 54px rgba(168,7,31,.34)}
+ background:#c8102e;box-shadow:0 24px 54px rgba(168,7,31,.34)}
 .offer h2{font-size:clamp(46px,12vw,84px);line-height:1.15;font-weight:900;margin:0}
 .offer .sub{font-size:clamp(16px,4.4vw,24px);font-weight:500;margin:4px 0 18px}
 .offer .cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:720px;margin:0 auto}
-.offer .ocard{background:#fff7f7;color:#171717;border-radius:22px;padding:16px 10px 14px}
+.offer .ocard{background:rgba(0,0,0,.16);border:1.5px solid rgba(255,255,255,.55);color:#fff;border-radius:22px;padding:16px 10px 14px}
 .offer .ocard b{display:block;font-size:clamp(16px,4.4vw,24px);font-weight:700}
-.offer .was{color:#777;font-size:clamp(14px,3.8vw,19px);margin:3px 0}
-.offer .was s{text-decoration-color:#c8102e;text-decoration-thickness:2px}
-.offer .now{color:#c8102e;font-size:clamp(28px,7.6vw,46px);font-weight:900;line-height:1.25}
+.offer .was{color:rgba(255,255,255,.88);font-size:clamp(14px,3.8vw,19px);margin:3px 0}
+.offer .was s{text-decoration-color:#fff;text-decoration-thickness:2px}
+.offer .now{color:#fff;font-size:clamp(28px,7.6vw,46px);font-weight:900;line-height:1.25}
 .offer .now .sar{font-size:.72em}
 .sar-icon{height:.92em;width:.82em;display:inline-block;vertical-align:-.08em;fill:currentColor;margin-inline-start:.16em;flex:none}
 .price-chip{display:inline-flex;align-items:center;gap:.12em}
@@ -758,7 +753,7 @@ html[data-theme="dark"] .price-chip.offer-price{color:#ff5a6e}
 @media(min-width:1024px){.badge.offer{font-size:10.5px;padding:4px 9px;letter-spacing:0}}
 
 .offer .hurry{font-size:clamp(17px,4.8vw,25px);font-weight:700;margin:18px 0 14px}
-.offer .branch-btn{display:inline-block;background:#fff;color:#c8102e;border-radius:999px;
+.offer .branch-btn{display:inline-block;background:transparent;border:2px solid #fff;color:#fff;border-radius:999px;
  padding:12px 30px;font-size:clamp(17px,4.8vw,23px);font-weight:900;position:relative;z-index:2}
 .offer .watch{display:block;margin-top:12px;font-size:14px;font-weight:500;opacity:.92}
 @media(max-width:380px){.offer .cards{gap:8px}.offer{padding-inline:12px}}
@@ -804,7 +799,6 @@ html[data-theme="dark"] .calc input{background:#f2f2f2;color:#0a0a0a;border-colo
 html[data-theme="dark"] .calc button{background:#0a0a0a;color:#fff}
 html[data-theme="dark"] .calc .result small{color:#666}
 html[data-theme="dark"] .toast{background:#fff;color:#0a0a0a}
-html[data-theme="dark"] .hero::before{background:radial-gradient(560px 300px at 85% 0%,rgba(255,255,255,.09),transparent 60%),radial-gradient(480px 280px at 10% 30%,rgba(255,255,255,.06),transparent 60%)}
 html[data-theme="dark"] .install-wrap{background:#fff;color:#0a0a0a}
 html[data-theme="dark"] .install-wrap button{background:#0a0a0a;color:#fff}
 html[data-theme="dark"] .install-wrap .x{background:transparent;color:#0a0a0a}
@@ -861,6 +855,19 @@ html[data-theme="dark"] .card{background:transparent}
 @media(prefers-reduced-motion:reduce){.hero-frame img,.closing .cframe img{transform:none!important}}
 .ph img{color:transparent;font-size:0}
 .badges{z-index:3}.price-chip{z-index:3}
+</style>
+<style>
+/* v20 fix: full-red offer banner, white text; no theme-transition circle/flash */
+body{transition:none!important}
+.hero::before,html[data-theme="dark"] .hero::before{content:none!important;background:none!important}
+.offer,html[data-theme="dark"] .offer,html[lang="en"] .offer{background:#c8102e!important;background-image:none!important;color:#fff!important}
+.offer *{color:#fff!important}
+.offer .ocard{background:rgba(0,0,0,.16)!important;border:1.5px solid rgba(255,255,255,.55)!important;color:#fff!important}
+.offer .was{color:rgba(255,255,255,.88)!important}
+.offer .was s{text-decoration-color:#fff!important}
+.offer .now,.offer h2,.offer .sub,.offer .hurry,.offer .watch{color:#fff!important;opacity:1}
+.offer .branch-btn{background:transparent!important;border:2px solid #fff!important;color:#fff!important}
+.offer .sar-icon{fill:#fff!important}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KDYXHNTXK8"></script>
